@@ -1,0 +1,77 @@
+import Header from '@/components/Header';
+import Hero from '@/components/Hero';
+import Services from '@/components/Services';
+import Features from '@/components/Features';
+import ContactForm from '@/components/ContactForm';
+import Footer from '@/components/Footer';
+import { SEO, SITE_NAME, SITE_URL } from "@/components/SEO";
+
+const Index = () => {
+    const jsonLd = [
+        {
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            name: SITE_NAME,
+            url: SITE_URL,
+            telephone: "+31 6 17038632",
+            email: "info@verkeersupport.nl",
+            areaServed: {
+                "@type": "Country",
+                name: "Nederland",
+            },
+            image: `${SITE_URL}/og-image.svg`,
+            description:
+                "Verkeers Support B.V. levert gecertificeerde verkeersregelaars, verkeersbegeleiding en tijdelijke verkeersmaatregelen door heel Nederland.",
+            openingHours: "Mo-Su 00:00-23:59",
+            address: {
+                "@type": "PostalAddress",
+                addressCountry: "NL",
+            },
+            knowsAbout: [
+                "verkeersregelaars",
+                "verkeersbegeleiding",
+                "verkeersmaatregelen",
+                "verkeersveiligheid",
+                "evenementen verkeer regelen",
+            ],
+            sameAs: [SITE_URL],
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "Service",
+            serviceType: "Verkeersregelaars, verkeersbegeleiding en verkeersmaatregelen",
+            provider: {
+                "@type": "LocalBusiness",
+                name: SITE_NAME,
+                url: SITE_URL,
+            },
+            areaServed: {
+                "@type": "Country",
+                name: "Nederland",
+            },
+            description:
+                "Verkeers Support B.V. verzorgt gecertificeerde verkeersregelaars voor infra, evenementen, verkeersmaatregelen en calamiteiten.",
+        },
+    ];
+
+    return (
+        <div className="min-h-screen bg-background font-sans">
+            <SEO
+                title="Verkeers Support B.V. | Gecertificeerde verkeersregelaars in Nederland"
+                description="Verkeers Support B.V. levert gecertificeerde verkeersregelaars en verkeersbegeleiding voor verkeersmaatregelen, evenementen en calamiteiten. Verkeersregelaar inhuren? Wij zijn landelijk inzetbaar."
+                path="/"
+                jsonLd={jsonLd}
+            />
+            <Header />
+            <main>
+                <Hero />
+                <Services />
+                <Features />
+                <ContactForm />
+            </main>
+            <Footer />
+        </div>
+    );
+};
+
+export default Index;
