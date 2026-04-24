@@ -73,5 +73,9 @@
   "description": "Verkeers Support B.V. — gecertificeerde verkeersregelaars en verkeersbegeleiding in Nederland",
   "author": "Verkeers Support B.V.",
   "license": "UNLICENSED",
-  "private": true
+  "private": true,
+  "engines": {
+    "node": ">=20",
+    "npm": ">=10"
+  }
 }

@@ -143,6 +143,53 @@ public/             # Static assets (favicon, OG image, sitemap, robots.txt)
 
 ---
 
+## Deployment (Hostinger)
+
+The site is deployed automatically via GitHub Actions on every push to `main`.
+
+### How it works
+
+1. GitHub Actions runs typecheck + unit tests + Vite build
+2. Built files are rsynced to Hostinger over SSH (`dist/`, `server/`, `server.js`, `package.json`, `package-lock.json`)
+3. `npm ci --omit=dev` installs production dependencies on the server
+4. `touch tmp/restart.txt` signals Passenger to restart the Node.js process
+
+### Hostinger hPanel setup
+
+1. Go to **hPanel → Node.js** and create a Node.js application
+2. Set the **entry point** to `server.js`
+3. Set the **Node.js version** to 20
+4. Note the application path (e.g. `/home/username/domains/verkeersupport.nl/public_html`)
+
+### GitHub secrets required
+
+Add these secrets under **Settings → Secrets and variables → Actions**:
+
+| Secret | Description |
+|---|---|
+| `HOSTINGER_HOST` | Server hostname (e.g. `srv123.hostinger.com`) |
+| `HOSTINGER_USER` | SSH username |
+| `HOSTINGER_SSH_KEY` | Private SSH key (generate with `ssh-keygen -t ed25519`) |
+| `HOSTINGER_PATH` | Absolute path to app directory on server |
+| `VITE_WEB3FORMS_ACCESS_KEY` | Web3Forms access key (injected at build time) |
+| `VITE_TURNSTILE_SITE_KEY` | Cloudflare Turnstile site key (injected at build time) |
+
+### Adding the SSH key to Hostinger
+
+```bash
+# Generate a key pair locally
+ssh-keygen -t ed25519 -C "github-actions-deploy" -f deploy_key
+
+# Copy the public key to Hostinger
+ssh-copy-id -i deploy_key.pub user@your-hostinger-host
+
+# Add the private key (deploy_key) as HOSTINGER_SSH_KEY secret in GitHub
+```
+
+Server-side `.env` with `TURNSTILE_SECRET_KEY`, `SMTP_*`, and `JOB_APPLICATION_*` variables must be set manually in hPanel or via SSH — they are never stored in the repository.
+
+---
+
 ## License
 
 Private — all rights reserved. © Verkeers Support B.V.
