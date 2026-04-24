@@ -133,13 +133,15 @@ export function createApp({
     // Previously it was created on every request, causing Hostinger to reject
     // the second SMTP auth attempt with: 535 5.7.8 authentication failed.
     const transporter = mailerFactory();
-    transporter.verify((error) => {
-        if (error) {
-            console.error("[SMTP] Connection test FAILED:", error.message);
-        } else {
-            console.log("[SMTP] Connection test OK — ready to send.");
-        }
-    });
+    if (typeof transporter.verify === "function") {
+        transporter.verify((error) => {
+            if (error) {
+                console.error("[SMTP] Connection test FAILED:", error.message);
+            } else {
+                console.log("[SMTP] Connection test OK — ready to send.");
+            }
+        });
+    }
 
     app.disable("x-powered-by");
     app.set("trust proxy", 1);
