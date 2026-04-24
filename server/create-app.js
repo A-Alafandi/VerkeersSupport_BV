@@ -61,6 +61,15 @@ function createMailerFromEnv() {
     const user = process.env.SMTP_USER;
     const pass = process.env.SMTP_PASS;
 
+    console.log("[SMTP] Config →", {
+        host: host ?? "(not set)",
+        port,
+        user: user ?? "(not set)",
+        passLength: pass ? pass.length : 0,
+        passSet: Boolean(pass),
+        secure: port === 465,
+    });
+
     if (!host || !user || !pass) {
         throw new Error("SMTP configuration missing");
     }
@@ -124,6 +133,13 @@ export function createApp({
     // Previously it was created on every request, causing Hostinger to reject
     // the second SMTP auth attempt with: 535 5.7.8 authentication failed.
     const transporter = mailerFactory();
+    transporter.verify((error) => {
+        if (error) {
+            console.error("[SMTP] Connection test FAILED:", error.message);
+        } else {
+            console.log("[SMTP] Connection test OK — ready to send.");
+        }
+    });
 
     app.disable("x-powered-by");
     app.set("trust proxy", 1);
