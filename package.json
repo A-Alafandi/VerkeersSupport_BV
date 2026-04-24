@@ -1,7 +1,13 @@
 {
-  "name": "uranu-services",
+  "name": "verkeerssupport-bv",
   "version": "1.0.0",
+  "private": true,
   "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": "20.x",
+    "npm": ">=10"
+  },
   "scripts": {
     "dev": "vite",
     "dev:server": "node --env-file=.env server.js",
@@ -17,7 +23,8 @@
     "test:integration": "vitest run tests/server/job-application.integration.test.ts",
     "test:e2e": "playwright test",
     "test": "npm run test:unit && npm run test:integration && npm run test:e2e"
-  },
+  }
+},
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.15",
     "@radix-ui/react-label": "^2.1.7",
