@@ -16,7 +16,7 @@ export function SEO({
     title,
     description,
     path = "/",
-    image = `${SITE_URL}/og-image.svg`,
+    image = `${SITE_URL}/og-image.png`,
     type = "website",
     jsonLd,
 }: SEOProps) {

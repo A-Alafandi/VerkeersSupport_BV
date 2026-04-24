@@ -20,9 +20,9 @@ export function App() {
                 />
 
                 <Route
-                    path="/Vacatures"
+                    path="/vacatures"
                     element={
-                        <Suspense fallback={null}>
+                        <Suspense fallback={<div className="min-h-screen bg-slate-50 dark:bg-[#0a0a0a]" />}>
                             <JobApplication />
                         </Suspense>
                     }
@@ -31,7 +31,7 @@ export function App() {
                 <Route
                     path="/opleiding"
                     element={
-                        <Suspense fallback={null}>
+                        <Suspense fallback={<div className="min-h-screen bg-background" />}>
                             <Course />
                         </Suspense>
                     }

@@ -19,7 +19,7 @@ const Index = () => {
                 "@type": "Country",
                 name: "Nederland",
             },
-            image: `${SITE_URL}/og-image.svg`,
+            image: `${SITE_URL}/og-image.png`,
             description:
                 "Verkeers Support B.V. levert gecertificeerde verkeersregelaars, verkeersbegeleiding en tijdelijke verkeersmaatregelen door heel Nederland.",
             openingHours: "Mo-Su 00:00-23:59",

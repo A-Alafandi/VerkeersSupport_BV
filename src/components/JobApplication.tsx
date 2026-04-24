@@ -170,7 +170,11 @@ export default function JobApplication() {
 
     return (
         <div className="min-h-screen bg-slate-50 dark:bg-[#0a0a0a]">
-            <SEO title="Vacature Verkeersregelaar | Verkeers Support B.V." description="..." path="/Vacatures" />
+            <SEO
+                title="Vacature Verkeersregelaar | Verkeers Support B.V."
+                description="Word verkeersregelaar bij Verkeers Support B.V. Geen ervaring nodig – wij leiden je op. Solliciteer direct en maak deel uit van een professioneel team dat landelijk actief is."
+                path="/vacatures"
+            />
             <Header />
 
             <main className="relative overflow-hidden">
@@ -182,7 +186,8 @@ export default function JobApplication() {
                     eyebrow="Word onderdeel van ons team"
                     title={<span>Bouw mee aan de <span className="text-traffic-orange italic">veiligheid</span> van morgen</span>}
                     description="Wij zoeken gemotiveerde verkeersregelaars die representatief zijn en graag buiten werken. Geen ervaring? Wij leiden je op."
-                    ariaLabel={""}                />
+                    ariaLabel="Vacature voor verkeersregelaar"
+                />
 
                 <section className="container relative z-10 py-14 sm:py-20 lg:py-24">
                     <Card className="mx-auto max-w-6xl overflow-hidden rounded-[2rem] border-none bg-white/80 shadow-2xl backdrop-blur-xl dark:bg-white/5">
@@ -220,27 +225,6 @@ export default function JobApplication() {
                                             ))}
                                         </div>
 
-                                        {/* Requirements Box (Matching ContactForm's bottom box) */}
-                                        {/*<div className="rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm sm:p-6">*/}
-                                        {/*    <div className="flex items-center gap-3 text-traffic-orange mb-4">*/}
-                                        {/*        <CheckCircle2 className="h-5 w-5" />*/}
-                                        {/*        <span className="font-bold">De Basis</span>*/}
-                                        {/*    </div>*/}
-                                        {/*    <ul className="space-y-2 text-sm text-slate-400">*/}
-                                        {/*        <li className="flex items-center gap-2">*/}
-                                        {/*            <div className="h-1 w-1 rounded-full bg-traffic-orange" />*/}
-                                        {/*            Minimaal 17 jaar oud*/}
-                                        {/*        </li>*/}
-                                        {/*        <li className="flex items-center gap-2">*/}
-                                        {/*            <div className="h-1 w-1 rounded-full bg-traffic-orange" />*/}
-                                        {/*            CV uploaden als PDF*/}
-                                        {/*        </li>*/}
-                                        {/*        <li className="flex items-center gap-2">*/}
-                                        {/*            <div className="h-1 w-1 rounded-full bg-traffic-orange" />*/}
-                                        {/*            Professionele instelling*/}
-                                        {/*        </li>*/}
-                                        {/*    </ul>*/}
-                                        {/*</div>*/}
                                     </div>
 
                                     {/* Decorative Pattern Overlay (Matching ContactForm) */}
@@ -295,19 +279,25 @@ export default function JobApplication() {
                                                     <span className="text-xs font-black text-traffic-orange/40 uppercase tracking-widest">CV Upload</span>
                                                     <div className="h-px flex-1 bg-slate-100 dark:bg-white/5" />
                                                 </div>
-                                                <div
-                                                    onClick={() => fileInputRef.current?.click()}
-                                                    className={`group relative cursor-pointer overflow-hidden rounded-2xl border-2 border-dashed p-8 transition-all sm:p-10 ${file ? "border-green-500/50 bg-green-50/30 dark:bg-green-900/10" : "border-slate-200 hover:border-traffic-orange/50 hover:bg-slate-50 dark:border-white/10 dark:hover:bg-white/5"}`}
+                                                <label
+                                                    htmlFor="cv-upload"
+                                                    className={`group relative flex cursor-pointer flex-col items-center overflow-hidden rounded-2xl border-2 border-dashed p-8 text-center transition-all sm:p-10 focus-within:ring-2 focus-within:ring-traffic-orange focus-within:ring-offset-2 ${file ? "border-green-500/50 bg-green-50/30 dark:bg-green-900/10" : "border-slate-200 hover:border-traffic-orange/50 hover:bg-slate-50 dark:border-white/10 dark:hover:bg-white/5"}`}
                                                 >
-                                                    <div className="flex flex-col items-center text-center">
-                                                        <div className={`mb-4 flex h-16 w-16 items-center justify-center rounded-2xl transition-transform group-hover:scale-105 ${file ? "bg-green-100 text-green-600" : "bg-slate-100 text-slate-500 dark:bg-white/5"}`}>
-                                                            {file ? <CheckCircle2 className="h-8 w-8" /> : <Upload className="h-8 w-8" />}
-                                                        </div>
-                                                        <p className="text-lg font-bold text-slate-900 dark:text-white">{file ? file.name : "Klik om je CV te uploaden"}</p>
-                                                        <p className="text-sm text-slate-500 mt-1 uppercase tracking-wider font-medium">Alleen PDF, max 5 MB</p>
+                                                    <div className={`mb-4 flex h-16 w-16 items-center justify-center rounded-2xl transition-transform group-hover:scale-105 ${file ? "bg-green-100 text-green-600" : "bg-slate-100 text-slate-500 dark:bg-white/5"}`}>
+                                                        {file ? <CheckCircle2 className="h-8 w-8" /> : <Upload className="h-8 w-8" />}
                                                     </div>
-                                                    <input ref={fileInputRef} type="file" accept=".pdf" className="hidden" onChange={handleFileChange} />
-                                                </div>
+                                                    <p className="text-lg font-bold text-slate-900 dark:text-white">{file ? file.name : "Klik om je CV te uploaden"}</p>
+                                                    <p className="text-sm text-slate-500 mt-1 uppercase tracking-wider font-medium">Alleen PDF, max 5 MB</p>
+                                                    <input
+                                                        id="cv-upload"
+                                                        ref={fileInputRef}
+                                                        type="file"
+                                                        accept=".pdf"
+                                                        className="sr-only"
+                                                        onChange={handleFileChange}
+                                                        aria-label="CV uploaden als PDF"
+                                                    />
+                                                </label>
                                                 {errors.file && <p className="text-xs text-red-500 font-medium">{errors.file}</p>}
                                             </div>
 
@@ -327,7 +317,7 @@ export default function JobApplication() {
                                                     <Button
                                                         type="submit"
                                                         disabled={!isFormReady || submitting}
-                                                        className="group h-14 rounded-xl bg-traffic-orange px-10 text-lg font-bold text-white transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 dark:hover:bg-traffic-orange/90"
+                                                        className="group w-full lg:w-auto h-14 rounded-xl bg-traffic-orange px-10 text-lg font-bold text-white transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 dark:hover:bg-traffic-orange/90"
                                                     >
                                                         {submitting ? "Verzenden..." : "Solliciteer Nu"}
                                                         {!submitting && <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />}

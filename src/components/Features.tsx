@@ -27,11 +27,13 @@ const leadership = [
         name: "Abdulkader Fattouh",
         role: "CEO & Co-founder",
         image: CEO1Image,
+        bio: "Actief in de verkeersveiligheid sinds 2023. Oprichter van Uranu Services en medeoprichter van Verkeers Support B.V. Gespecialiseerd in het opleiden van verkeersregelaars en het leveren van kwaliteit, veiligheid en vakmanschap.",
     },
     {
         name: "Abdullatif Othman",
         role: "Co-founder & Planner",
         image: CEO2Image,
+        bio: "Medeoprichter van Verkeers Support B.V. Actief in de verkeersregeling sinds 2023, met focus op veiligheid, overzicht en een professionele uitvoering van ieder project.",
     },
 ];
 
@@ -101,7 +103,7 @@ const Features = () => {
             <div className="container">
                 <div className="text-center mb-12 max-w-3xl mx-auto motion-safe:animate-fade-in-up">
                     <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-traffic-dark dark:text-white mb-6">
-                        Over  Verkeers<span className="text-traffic-orange"> Support</span>
+                        Over Verkeers<span className="text-traffic-orange"> Support</span>
                     </h2>
                     <p className="text-base sm:text-lg text-muted-foreground dark:text-white/80">
                         Met gecertificeerde verkeersregelaars, heldere communicatie en flexibele inzet zorgen wij voor
@@ -161,7 +163,7 @@ const Features = () => {
                                 Ons leiderschap
                             </p>
                             <h3 className="mt-2 text-2xl sm:text-3xl font-bold text-traffic-dark dark:text-white">
-                            De mensen achter  Verkeers<span className="text-traffic-orange">Support</span>.
+                            De mensen achter Verkeers<span className="text-traffic-orange">Support</span>.
                             </h3>
                         </div>
                         <p className="max-w-xl text-sm sm:text-base text-muted-foreground dark:text-white/80">
@@ -169,7 +171,7 @@ const Features = () => {
                         </p>
                     </div>
 
-                    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 sm:gap-8">
+                    <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-2">
                         {leadership.map((person, index) => (
                             <article
                                 key={person.name}
@@ -186,7 +188,7 @@ const Features = () => {
                                             decoding="async"
                                         />
                                     </div>
-                                    <div className="flex flex-col justify-end p-6 sm:p-7 lg:p-8">
+                                    <div className="flex flex-col justify-start p-6 sm:p-7 lg:p-8">
                                         <p className="text-sm font-semibold uppercase tracking-[0.24em] text-traffic-orange">
                                             {person.role}
                                         </p>
@@ -194,7 +196,7 @@ const Features = () => {
                                             {person.name}
                                         </h4>
                                         <p className="mt-4 mb-0 text-sm sm:text-base text-muted-foreground dark:text-white/80">
-                                            Betrokken leiderschap, snelle afstemming en een praktische aanpak voor opdrachten door heel Nederland.
+                                            {person.bio}
                                         </p>
                                     </div>
                                 </div>

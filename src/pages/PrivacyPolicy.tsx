@@ -64,7 +64,7 @@ export default function PrivacyPolicy() {
 
             <section className="bg-background py-16 sm:py-24">
                 <div className="container max-w-4xl">
-                    <div className="rounded-[28px] border border-border/60 bg-card p-8 shadow-elegant sm:p-10">
+                    <div className="rounded-[28px] border border-border/60 bg-card p-5 shadow-elegant sm:p-8 lg:p-10">
                         <p className="text-sm text-muted-foreground">
                             Laatst bijgewerkt: 15 april 2026
                         </p>

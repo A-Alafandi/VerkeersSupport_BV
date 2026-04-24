@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type FormEvent } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import type React from "react";
 import {
     AlertCircle,
@@ -14,9 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Link } from "react-router-dom";
 
-// --- Constants & Helpers (Maintained for logic) ---
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 const EMAIL_PATTERN = "^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$";
 const PHONE_PATTERN = "^(\\+|00)?[0-9][0-9\\s()\\-]{7,16}[0-9]$";
@@ -76,7 +74,6 @@ const buildLeadSummary = (values: {
 
 const ContactForm = () => {
     const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim() ?? "";
-    const formRef = useRef<HTMLFormElement>(null);
 
     const [submitted, setSubmitted] = useState(false);
     const [submitting, setSubmitting] = useState(false);
@@ -117,7 +114,6 @@ const ContactForm = () => {
         });
         setErrorMessage("");
         setStatusMessage("");
-        formRef.current?.reset();
     };
 
     const onFieldChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -133,13 +129,14 @@ const ContactForm = () => {
 
     const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
+        const form = event.currentTarget;
 
         if (!accessKey) {
             setErrorMessage("Het contactformulier is tijdelijk niet beschikbaar. Probeer het later opnieuw of neem telefonisch contact op.");
             return;
         }
 
-        if (!event.currentTarget.reportValidity()) return;
+        if (!form.reportValidity()) return;
         if (!isFormReady) {
             setErrorMessage("Vul eerst alle verplichte velden correct in.");
             return;
@@ -205,12 +202,12 @@ const ContactForm = () => {
     };
 
     return (
-        <section id="contact" className="relative overflow-hidden bg-slate-50 py-24 dark:bg-[#0a0a0a]">
+        <section id="contact" className="relative overflow-hidden bg-slate-50 py-14 sm:py-20 lg:py-24 dark:bg-[#0a0a0a]">
             {/* Subtle Background Decorative Elements */}
             <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-traffic-orange/5 blur-3xl" />
             <div className="absolute -bottom-24 -left-24 h-96 w-96 rounded-full bg-blue-500/5 blur-3xl" />
 
-            <div className="container relative z-10 mx-auto px-4">
+            <div className="container relative z-10">
                 <div className="mx-auto mb-16 max-w-2xl text-center">
           <span className="inline-block rounded-full bg-traffic-orange/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-traffic-orange">
             Contact & Offerte
@@ -288,7 +285,7 @@ const ContactForm = () => {
                                         </Button>
                                     </div>
                                 ) : (
-                                    <form ref={formRef} onSubmit={onSubmit} className="space-y-6" autoComplete="on">
+                                    <form onSubmit={onSubmit} className="space-y-6" autoComplete="on">
                                         <input
                                             type="checkbox"
                                             name="botcheck"
@@ -373,10 +370,7 @@ const ContactForm = () => {
                                         )}
 
                                         <p className="text-sm text-slate-500 dark:text-slate-400">
-                                            Velden met een <span className="text-traffic-orange">*</span> zijn verplicht. Met versturen gaat u akkoord met ons{" "}
-                                            <Link to="/privacybeleid" className="font-medium text-traffic-orange hover:text-traffic-orange/90">
-                                                privacybeleid
-                                            </Link>.
+                                            Velden met een <span className="text-traffic-orange">*</span> zijn verplicht.
                                         </p>
 
                                         <Button

@@ -10,7 +10,7 @@ const NAV: NavItem[] = [
     { label: "Diensten", hash: "diensten" },
     { label: "Over ons", hash: "over-ons" },
     { label: "Opleiding", to: "/opleiding" },
-    { label: "Vacatures", to: "/Vacatures" },
+    { label: "Vacatures", to: "/vacatures" },
     { label: "Contact", hash: "contact" },
 ];
 
@@ -160,10 +160,10 @@ const Header = () => {
 
     return (
         <header
-            className={`fixed top-0 left-0 z-50 w-full transition-all duration-300 ${
+            className={`fixed top-0 left-0 z-[100] w-full transition-all duration-300 ${
                 useSolidHeader
-                    ? "border-b border-border bg-background/95 shadow-lg backdrop-blur-md"
-                    : "border-b border-white/10 bg-traffic-dark/80 backdrop-blur-md"
+                    ? "border-b border-border bg-background shadow-md backdrop-blur-sm"
+                    : "border-b border-white/10 bg-traffic-dark/85 backdrop-blur-md"
             }`}
         >
             <div className="container py-3">

@@ -23,7 +23,7 @@ const services: ServiceItem[] = [
     {
         title: "Evenementen-verkeersregelaars",
         description:
-            "Gastvrije ontvangst en duidelijke aansturing bij festivals, sport en markten—voor een positieve bezoekerservaring.",
+            "Gastvrije ontvangst en duidelijke aansturing bij festivals, sport en markten voor een positieve bezoekerservaring.",
         icon: PartyPopper,
         color: serviceIconColor,
     },
@@ -50,40 +50,19 @@ const services: ServiceItem[] = [
     },
 ];
 
+// Single flat grid: lg:grid-cols-6 where every card spans 2 columns.
+// Row 1 (cards 0-2): cols 1-2, 3-4, 5-6  → 3 even cards
+// Row 2 (cards 3-4): cols 2-3, 4-5        → 2 cards centered (col 1 and col 6 empty)
+// sm (2-col): card 2 (index 2) spans both cols, centered at half-width → balanced 2+1+2
+const cardGridClasses: string[] = [
+    "lg:col-span-2",
+    "lg:col-span-2",
+    "sm:col-span-2 sm:justify-self-center sm:max-w-[calc(50%_-_0.75rem)] lg:col-span-2 lg:justify-self-stretch lg:max-w-none",
+    "lg:col-start-2 lg:col-span-2",
+    "lg:col-start-4 lg:col-span-2",
+];
+
 const Services = () => {
-    const topRow = services.slice(0, 3);
-    const bottomRow = services.slice(3);
-
-    const renderCard = (service: ServiceItem, index: number) => {
-        const IconComponent = service.icon;
-
-        return (
-            <Card
-                key={service.title}
-                className="border-0 rounded-xl shadow-elegant bg-white dark:bg-traffic-dark/10 transition-none motion-safe:animate-fade-in h-full"
-                style={{ animationDelay: `${index * 100}ms` }}
-            >
-                <CardHeader className="text-center">
-                    <div
-                        className={`w-14 h-14 ${service.color} rounded-xl flex items-center justify-center mx-auto mb-4 shadow-glow dark:bg-opacity-90 overflow-hidden`}
-                    >
-                        {IconComponent ? (
-                            <IconComponent className="w-7 h-7 text-white" aria-hidden="true" />
-                        ) : null}
-                    </div>
-                    <CardTitle className="text-lg sm:text-xl text-traffic-dark dark:text-white">
-                        {service.title}
-                    </CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <CardDescription className="text-muted-foreground dark:text-white/80 text-sm sm:text-base text-center">
-                        {service.description}
-                    </CardDescription>
-                </CardContent>
-            </Card>
-        );
-    };
-
     return (
         <section id="diensten" className="py-16 sm:py-24 bg-white dark:bg-traffic-dark/90">
             <div className="container">
@@ -98,24 +77,45 @@ const Services = () => {
                     </p>
                 </div>
 
-                <div className="space-y-6 sm:space-y-8">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-8">
-                        {topRow.map((service, index) => renderCard(service, index))}
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-6 sm:gap-8 xl:max-w-[66.666%] xl:mx-auto">
-                        {bottomRow.map((service, index) => renderCard(service, index + topRow.length))}
-                    </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-6">
+                    {services.map((service, index) => {
+                        const IconComponent = service.icon;
+                        return (
+                            <Card
+                                key={service.title}
+                                className={`border-0 rounded-xl shadow-elegant bg-white dark:bg-traffic-dark/10 transition-none motion-safe:animate-fade-in h-full ${cardGridClasses[index] ?? ""}`}
+                                style={{ animationDelay: `${index * 100}ms` }}
+                            >
+                                <CardHeader className="text-center">
+                                    <div
+                                        className={`w-14 h-14 ${service.color} rounded-xl flex items-center justify-center mx-auto mb-4 shadow-glow dark:bg-opacity-90 overflow-hidden`}
+                                    >
+                                        {IconComponent ? (
+                                            <IconComponent className="w-7 h-7 text-white" aria-hidden="true" />
+                                        ) : null}
+                                    </div>
+                                    <CardTitle className="text-lg sm:text-xl text-traffic-dark dark:text-white">
+                                        {service.title}
+                                    </CardTitle>
+                                </CardHeader>
+                                <CardContent>
+                                    <CardDescription className="text-muted-foreground dark:text-white/80 text-sm sm:text-base text-center">
+                                        {service.description}
+                                    </CardDescription>
+                                </CardContent>
+                            </Card>
+                        );
+                    })}
                 </div>
 
                 <div className="text-center mt-12 motion-safe:animate-fade-in [animation-delay:900ms]">
                     <Button
                         size="xl"
-                        className="btn bg-traffic-orange hover:bg-traffic-orange/90 text-white font-bold shadow-glow hover:shadow-elegant transition-all duration-300 px-6 sm:px-10 py-3 sm:py-5 min-h-[44px]"
+                        className="w-full sm:w-auto h-auto sm:h-14 btn bg-traffic-orange hover:bg-traffic-orange/90 text-white font-bold shadow-glow hover:shadow-elegant transition-all duration-300 px-6 sm:px-10 py-3 sm:py-5 min-h-[44px]"
                         asChild
-                        aria-label="Vraag direct een offerte aan voor verkeersregelaars"
+                        aria-label="Vraag direct een offerte aan"
                     >
-                        <a href="#contact">Vraag direct een offerte aan voor verkeersregelaars</a>
+                        <a href="#contact">Vraag direct een offerte aan</a>
                     </Button>
                 </div>
             </div>

@@ -37,7 +37,7 @@ const PageHero = ({ ariaLabel, eyebrow, title, description, actions }: PageHeroP
                     height={900}
                     loading="eager"
                     decoding="async"
-                    fetchPriority="auto"
+                    fetchpriority="high"
                 />
             </picture>
 
@@ -64,10 +64,9 @@ const PageHero = ({ ariaLabel, eyebrow, title, description, actions }: PageHeroP
                 ) : null}
             </div>
 
-            <div className="absolute left-0 bottom-0 w-full pointer-events-none z-0" aria-hidden="true">
-                <div className="relative h-6 sm:h-6 md:h-8">
-                    <div className="absolute inset-0 bg-traffic-lights [background-size:240%_100%] motion-safe:animate-traffic-line [animation-duration:10s] opacity-90" />
-                    <div className="absolute inset-0 bg-traffic-lights [background-size:240%_100%] motion-safe:animate-traffic-line [animation-duration:10s] blur-md opacity-60" />
+            <div className="absolute left-0 bottom-0 w-full pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+                <div className="relative h-6 md:h-8">
+                    <div className="absolute inset-0 bg-traffic-lights [background-size:240%_100%] motion-safe:animate-traffic-line [animation-duration:10s]" />
                 </div>
             </div>
         </section>
