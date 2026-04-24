@@ -11,7 +11,11 @@ output.css
 # misc
 .DS_Store
 .env
+.env.test
 .env.*.local
+
+# Claude Code
+.claude/
 
 # log files
 npm-debug.log*
