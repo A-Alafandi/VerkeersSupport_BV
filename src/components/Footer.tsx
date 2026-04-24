@@ -136,7 +136,7 @@ const Footer = () => {
                             {/* Main phone */}
                             <ContactItem
                                 icon={<Phone size={16} />}
-                                label="Telefoon"
+                                label="Telefoon "
                                 value="+31 6 17038632"
                                 href="tel:+31617038632"
                             />
@@ -147,6 +147,12 @@ const Footer = () => {
                                 label="Opleiding"
                                 value="+31 6 38444777"
                                 href="tel:+31638444777"
+                            />
+                            <ContactItem
+                                icon={<Phone size={16} />}
+                                label="Opleiding "
+                                value="+31 6 34550322"
+                                href="+31 6 34550322"
                             />
 
                             <ContactItem

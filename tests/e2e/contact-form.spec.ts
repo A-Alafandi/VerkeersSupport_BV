@@ -1,18 +1,18 @@
 import { expect, test } from "@playwright/test";
 
 test("contact form can be submitted successfully", async ({ page }) => {
-    await page.route("https://challenges.cloudflare.com/**", async (route) => {
-        if (route.request().resourceType() === "script") {
-            await route.fulfill({
-                status: 200,
-                contentType: "application/javascript",
-                body: "",
-            });
-            return;
-        }
-
-        await route.abort();
+    await page.addInitScript(() => {
+        window.turnstile = {
+            render: (_container, params) => {
+                setTimeout(() => params.callback?.("mock-token"), 0);
+                return "mock-widget-id";
+            },
+            reset: () => {},
+            remove: () => {},
+        };
     });
+
+    await page.route("https://challenges.cloudflare.com/**", (route) => route.abort());
 
     await page.route("https://api.web3forms.com/submit", async (route) => {
         await route.fulfill({

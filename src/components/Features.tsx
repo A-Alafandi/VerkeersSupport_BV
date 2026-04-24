@@ -84,7 +84,7 @@ const features: FeatureItem[] = [
     {
         title: "Altijd bereikbaar",
         description:
-            "Dag en nacht inzetbaar—ook in het weekend en tijdens feestdagen. Storingsdienst en spoedlijn beschikbaar.",
+            "Dag en nacht inzetbaar ook in het weekend en tijdens feestdagen. Storingsdienst en spoedlijn beschikbaar.",
         icon: Clock,
         color: featureIconColor,
     },
