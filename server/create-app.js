@@ -54,6 +54,7 @@ function createUploadMiddleware() {
     });
 }
 
+// FIX: added pool, maxConnections, and timeouts for Hostinger shared hosting
 function createMailerFromEnv() {
     const host = process.env.SMTP_HOST;
     const port = Number(process.env.SMTP_PORT || 587);
@@ -69,6 +70,11 @@ function createMailerFromEnv() {
         port,
         secure: port === 465,
         auth: { user, pass },
+        pool: true,           // reuse SMTP connections instead of re-authenticating each time
+        maxConnections: 1,    // Hostinger shared hosting: keep to 1 concurrent connection
+        connectionTimeout: 10000,
+        greetingTimeout: 10000,
+        socketTimeout: 15000,
     });
 }
 
@@ -105,14 +111,19 @@ async function verifyTurnstileToken({ token, ip, fetchImpl }) {
 }
 
 export function createApp({
-    distPath = defaultDistPath,
-    fetchImpl = fetch,
-    mailerFactory = createMailerFromEnv,
-    serveStatic = true,
-} = {}) {
+                              distPath = defaultDistPath,
+                              fetchImpl = fetch,
+                              mailerFactory = createMailerFromEnv,
+                              serveStatic = true,
+                          } = {}) {
     const app = express();
     const isProduction = process.env.NODE_ENV === "production";
     const upload = createUploadMiddleware();
+
+    // FIX: transporter created ONCE here at startup, not inside the request handler.
+    // Previously it was created on every request, causing Hostinger to reject
+    // the second SMTP auth attempt with: 535 5.7.8 authentication failed.
+    const transporter = mailerFactory();
 
     app.disable("x-powered-by");
     app.set("trust proxy", 1);
@@ -129,10 +140,10 @@ export function createApp({
             },
             hsts: isProduction
                 ? {
-                      maxAge: 31536000,
-                      includeSubDomains: true,
-                      preload: true,
-                  }
+                    maxAge: 31536000,
+                    includeSubDomains: true,
+                    preload: true,
+                }
                 : false,
             referrerPolicy: {
                 policy: "strict-origin-when-cross-origin",
@@ -180,7 +191,6 @@ export function createApp({
                 return res.status(400).json({ success: false, message: "Captcha-verificatie mislukt. Probeer het opnieuw." });
             }
 
-            const transporter = await mailerFactory();
             const toEmail = process.env.JOB_APPLICATION_TO_EMAIL;
             const fromEmail = process.env.JOB_APPLICATION_FROM_EMAIL || process.env.SMTP_USER;
             const fromName = process.env.JOB_APPLICATION_FROM_NAME || "Verkeers Support B.V.";
