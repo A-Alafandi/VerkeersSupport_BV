@@ -46,7 +46,7 @@ const highlights = [
     {
         icon: UserCheck,
         title: "Minimumleeftijd",
-        text: "Toegankelijk voor deelnemers vanaf 17 jaar.",
+        text: "Toegankelijk voor deelnemers vanaf 18 jaar.",
         iconWrapperClassName: "bg-green-600",
     },
 ];
@@ -108,7 +108,7 @@ export default function Course() {
                             <p className="mt-4 text-base sm:text-lg text-muted-foreground dark:text-white/80">
                                 Een overzichtelijk leertraject voor toekomstige verkeersregelaars,
                                 gericht op duidelijke uitleg, praktijkgerichte voorbereiding en
-                                officiële certificering. Toelating geldt voor deelnemers vanaf 17 jaar.
+                                officiële certificering. Toelating geldt voor deelnemers vanaf 18 jaar.
                             </p>
                         </div>
 
@@ -119,7 +119,7 @@ export default function Course() {
                                     "Persoonlijke begeleiding gedurende het hele traject",
                                     "Duidelijke structuur met klassikale theoriedagen",
                                     "Gerichte voorbereiding op certificering en aanstellingspas",
-                                    "Toegankelijk voor deelnemers vanaf 17 jaar",
+                                    "Toegankelijk voor deelnemers vanaf 18 jaar",
                                 ].map((item) => (
                                     <div key={item} className="flex items-start gap-3">
                                         <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-traffic-orange" />

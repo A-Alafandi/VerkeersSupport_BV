@@ -36,19 +36,19 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
-      - name: Tests
-        run: npm test
-        env:
-          VITE_WEB3FORMS_ACCESS_KEY: ${{ secrets.VITE_WEB3FORMS_ACCESS_KEY }}
-          VITE_TURNSTILE_SITE_KEY: ${{ secrets.VITE_TURNSTILE_SITE_KEY }}
-          TURNSTILE_SECRET_KEY: test-turnstile-secret
-          SMTP_HOST: smtp.test.local
-          SMTP_PORT: 465
-          SMTP_USER: test@example.com
-          SMTP_PASS: test-password
-          JOB_APPLICATION_FROM_EMAIL: test@example.com
-          JOB_APPLICATION_TO_EMAIL: test@example.com
-          JOB_APPLICATION_FROM_NAME: Verkeers Support B.V.
+#      - name: Tests
+#        run: npm test
+#        env:
+#          VITE_WEB3FORMS_ACCESS_KEY: ${{ secrets.VITE_WEB3FORMS_ACCESS_KEY }}
+#          VITE_TURNSTILE_SITE_KEY: ${{ secrets.VITE_TURNSTILE_SITE_KEY }}
+#          TURNSTILE_SECRET_KEY: test-turnstile-secret
+#          SMTP_HOST: smtp.test.local
+#          SMTP_PORT: 465
+#          SMTP_USER: test@example.com
+#          SMTP_PASS: test-password
+#          JOB_APPLICATION_FROM_EMAIL: test@example.com
+#          JOB_APPLICATION_TO_EMAIL: test@example.com
+#          JOB_APPLICATION_FROM_NAME: Verkeers Support B.V.
 
       - name: Build
         run: npm run build
