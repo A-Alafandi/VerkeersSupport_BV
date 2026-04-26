@@ -1,16 +1,8 @@
-import {
-    Code2,
-    Mail,
-    Phone,
-} from "lucide-react";
+import { Code2, Mail, Phone, Linkedin } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import type { ReactNode, MouseEvent } from "react";
 
-type QuickLink = {
-    label: string;
-    to?: string;
-    hash?: string;
-};
+type QuickLink = { label: string; to?: string; hash?: string };
 
 const quickLinks: QuickLink[] = [
     { label: "Home", to: "/" },
@@ -21,39 +13,55 @@ const quickLinks: QuickLink[] = [
     { label: "Contact", hash: "contact" },
 ];
 
-const services = [
+const servicesList = [
     "Infra-verkeersregelaars",
     "Evenementenverkeer",
     "Bouwverkeersregelaars",
     "Calamiteitenservice",
+    "Parkeerregelaars",
+    "Opleidingen",
+];
+
+const socialLinks = [
+    {
+        label: "TikTok",
+        href: "https://www.tiktok.com/@verkeer.support?_r=1&_t=ZG-95rnnCypGEL",
+        icon: (
+            <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.31 6.31 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.87a8.27 8.27 0 0 0 4.84 1.54V7a4.85 4.85 0 0 1-1.08-.31z" />
+            </svg>
+        ),
+    },
+    {
+        label: "Instagram",
+        href: "https://www.instagram.com/verkeerssupoort?igsh=MW1vaGlhMHQzdzlkbw%3D%3D&utm_source=qr",
+        icon: (
+            <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4" aria-hidden="true">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+            </svg>
+        ),
+    },
+    {
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/company/verkeers-support-bv/",
+        icon: <Linkedin className="h-4 w-4" aria-hidden="true" />,
+    },
 ];
 
 const Footer = () => {
     const location = useLocation();
     const navigate = useNavigate();
 
-    const handleHashClick = (
-        event: MouseEvent<HTMLAnchorElement>,
-        hash: string
-    ) => {
+    const handleHashClick = (event: MouseEvent<HTMLAnchorElement>, hash: string) => {
         if (location.pathname === "/") {
             event.preventDefault();
-
             const target = document.getElementById(hash);
             if (!target) return;
-
-            const headerOffset = 96;
-            const top =
-                target.getBoundingClientRect().top + window.scrollY - headerOffset;
-
+            const top = target.getBoundingClientRect().top + window.scrollY - 96;
             window.history.replaceState(null, "", `/#${hash}`);
-            window.scrollTo({
-                top,
-                behavior: "smooth",
-            });
+            window.scrollTo({ top, behavior: "smooth" });
             return;
         }
-
         event.preventDefault();
         navigate(`/#${hash}`);
     };
@@ -78,8 +86,30 @@ const Footer = () => {
 
                         <p className="mt-6 text-sm leading-7 text-white/70">
                             Verkeers Support B.V. levert gecertificeerde verkeersregelaars en
-                            professionele verkeersbegeleiding voor infra, evenementen en calamiteiten door heel Nederland.
+                            professionele verkeersbegeleiding voor infra, evenementen en calamiteiten
+                            door heel Nederland.
                         </p>
+
+                        {/* Social media */}
+                        <div className="mt-7">
+                            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/40">
+                                Volg ons
+                            </p>
+                            <div className="flex items-center gap-2">
+                                {socialLinks.map((s) => (
+                                    <a
+                                        key={s.label}
+                                        href={s.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label={`Volg ons op ${s.label}`}
+                                        className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/60 transition-colors hover:border-traffic-orange/60 hover:bg-traffic-orange hover:text-white"
+                                    >
+                                        {s.icon}
+                                    </a>
+                                ))}
+                            </div>
+                        </div>
                     </div>
 
                     {/* Navigation */}
@@ -87,14 +117,13 @@ const Footer = () => {
                         <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-traffic-orange">
                             Navigatie
                         </h3>
-
                         <ul className="mt-6 space-y-3">
                             {quickLinks.map((item) => (
                                 <li key={item.label}>
                                     {item.to ? (
                                         <Link
                                             to={item.to}
-                                            className="text-sm text-white/70 hover:text-white transition"
+                                            className="text-sm text-white/70 transition hover:text-white"
                                         >
                                             {item.label}
                                         </Link>
@@ -102,7 +131,7 @@ const Footer = () => {
                                         <a
                                             href={`/#${item.hash}`}
                                             onClick={(e) => handleHashClick(e, item.hash!)}
-                                            className="text-sm text-white/70 hover:text-white transition"
+                                            className="text-sm text-white/70 transition hover:text-white"
                                         >
                                             {item.label}
                                         </a>
@@ -117,9 +146,8 @@ const Footer = () => {
                         <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-traffic-orange">
                             Diensten
                         </h3>
-
                         <ul className="mt-6 space-y-3 text-sm text-white/70">
-                            {services.map((item) => (
+                            {servicesList.map((item) => (
                                 <li key={item}>{item}</li>
                             ))}
                         </ul>
@@ -130,33 +158,27 @@ const Footer = () => {
                         <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-traffic-orange">
                             Contact
                         </h3>
-
                         <div className="mt-6 space-y-4">
-
-                            {/* Main phone */}
                             <ContactItem
-                                icon={<Phone size={16} />}
-                                label="Telefoon "
+                                icon={<Phone size={15} />}
+                                label="Algemeen"
                                 value="+31 6 17038632"
                                 href="tel:+31617038632"
                             />
-
-                            {/* Opleiding phone */}
                             <ContactItem
-                                icon={<Phone size={16} />}
+                                icon={<Phone size={15} />}
                                 label="Opleiding"
                                 value="+31 6 38444777"
                                 href="tel:+31638444777"
                             />
                             <ContactItem
-                                icon={<Phone size={16} />}
-                                label="Opleiding "
+                                icon={<Phone size={15} />}
+                                label="Spoed"
                                 value="+31 6 34550322"
-                                href="+31 6 34550322"
+                                href="tel:+31634550322"
                             />
-
                             <ContactItem
-                                icon={<Mail size={16} />}
+                                icon={<Mail size={15} />}
                                 label="E-mail"
                                 value="info@verkeersupport.nl"
                                 href="mailto:info@verkeersupport.nl"
@@ -167,7 +189,7 @@ const Footer = () => {
                             <a
                                 href="/#contact"
                                 onClick={(e) => handleHashClick(e, "contact")}
-                                className="inline-flex items-center justify-center rounded-xl bg-traffic-orange px-5 py-3 text-sm font-semibold text-white hover:bg-traffic-orange/90"
+                                className="inline-flex items-center justify-center rounded-xl bg-traffic-orange px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-traffic-orange/90"
                             >
                                 Vraag offerte aan
                             </a>
@@ -175,25 +197,26 @@ const Footer = () => {
                     </div>
                 </div>
 
-                {/* Bottom */}
-                <div className="mt-12 border-t border-white/10 pt-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                {/* Bottom bar */}
+                <div className="mt-12 border-t border-white/10 pt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-5">
+                        <span className="text-xs text-white/50">
+                            © {new Date().getFullYear()} Verkeers Support B.V. Alle rechten voorbehouden.
+                        </span>
+                        <span className="hidden sm:block text-white/20">·</span>
+                        <span className="text-xs text-white/35">
+                            KvK: 42033133 &nbsp;·&nbsp; BTW: NL869398684B01
+                        </span>
+                    </div>
 
-                    <span className="text-xs text-white/50">
-                        © {new Date().getFullYear()} Verkeers Support B.V. Alle rechten voorbehouden.
-                    </span>
-
-                    {/* Credit */}
                     <a
                         href="https://fandicode.com"
                         target="_blank"
                         rel="noreferrer"
-                        className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-xs text-white/60 hover:bg-white/[0.08] transition"
+                        className="group inline-flex items-center gap-2 self-start rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-xs text-white/60 transition hover:bg-white/[0.08] sm:self-auto"
                     >
-                        <span className="text-white/40 group-hover:text-white">
-                            Website door
-                        </span>
-
-                        <span className="inline-flex items-center gap-1.5 font-semibold text-white group-hover:text-amber-400 transition">
+                        <span className="text-white/40 group-hover:text-white">Website door</span>
+                        <span className="inline-flex items-center gap-1.5 font-semibold text-white transition group-hover:text-amber-400">
                             <Code2 className="h-3.5 w-3.5" />
                             FandiCode
                         </span>
@@ -205,11 +228,11 @@ const Footer = () => {
 };
 
 const ContactItem = ({
-                         icon,
-                         label,
-                         value,
-                         href,
-                     }: {
+    icon,
+    label,
+    value,
+    href,
+}: {
     icon: ReactNode;
     label: string;
     value: string;
@@ -217,11 +240,11 @@ const ContactItem = ({
 }) => (
     <a
         href={href}
-        className="flex items-center gap-3 text-sm text-white/70 hover:text-white transition"
+        className="flex items-center gap-3 text-sm text-white/70 transition hover:text-white"
     >
-        <span className="text-traffic-orange">{icon}</span>
+        <span className="shrink-0 text-traffic-orange">{icon}</span>
         <span>
-            <span className="text-white/40 mr-2">{label}</span>
+            <span className="mr-2 text-white/40">{label}</span>
             {value}
         </span>
     </a>

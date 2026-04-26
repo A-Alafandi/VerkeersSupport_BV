@@ -1,5 +1,5 @@
-import { Phone, Mail } from "lucide-react";
-import React from "react";
+import { Phone, FileText } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import HeroImage640Avif from "@/assets/img/hero/hero-640.avif";
 import HeroImage1024Avif from "@/assets/img/hero/hero-1024.avif";
 import HeroImage1600Avif from "@/assets/img/hero/hero-1600.avif";
@@ -53,23 +53,33 @@ const Hero = () => {
                     </p>
 
                     <h1 className="mb-6 max-w-5xl text-center text-3xl font-extrabold leading-tight text-white drop-shadow-lg motion-safe:animate-fade-in-up sm:text-4xl md:text-6xl lg:text-7xl">
-                        Professionele verkeersregelaars voor infra, evenementen en calamiteiten
+                        Gecertificeerde verkeersregelaars nodig?
+                        Wij staan snel en professioneel voor u klaar.
                     </h1>
 
-                    <div className="flex w-full max-w-3xl flex-col items-stretch justify-center gap-4 text-white/85 motion-safe:animate-fade-in [animation-delay:600ms] sm:flex-row sm:gap-5">
-                        <ContactCard
-                            icon={<Phone className="h-7 w-7 text-white" />}
-                            label="Bel direct"
-                            value="+31 6 17038632"
-                            href="tel:+31617038632"
-                        />
+                    <div className="flex flex-wrap justify-center gap-3 motion-safe:animate-fade-in [animation-delay:600ms] sm:gap-4">
+                        <Button
+                            size="default"
+                            className="gap-2 bg-traffic-orange px-5 text-sm text-white shadow-[0_0_24px_4px_hsl(var(--traffic-orange)/0.35)] hover:bg-traffic-orange/90 sm:h-12 sm:px-8 sm:text-base"
+                            asChild
+                        >
+                            <a href="#contact">
+                                <FileText className="h-4 w-4 sm:h-5 sm:w-5" />
+                                Offerte aanvragen
+                            </a>
+                        </Button>
 
-                        <ContactCard
-                            icon={<Mail className="h-7 w-7 text-white" />}
-                            label="E-mail ons"
-                            value="info@verkeersupport.nl"
-                            href="mailto:info@verkeersupport.nl"
-                        />
+                        <Button
+                            size="default"
+                            variant="outline"
+                            className="gap-2 border-white/30 bg-white/10 px-5 text-sm text-white hover:bg-white/20 hover:text-white sm:h-12 sm:px-8 sm:text-base"
+                            asChild
+                        >
+                            <a href="tel:+31634550322">
+                                <Phone className="h-4 w-4 sm:h-5 sm:w-5" />
+                                Spoed? Bel ons
+                            </a>
+                        </Button>
                     </div>
                 </div>
 
@@ -93,84 +103,14 @@ const Hero = () => {
 
                     <div className="md:col-span-7">
                         <p className="text-base leading-8 text-traffic-dark/80 sm:text-lg">
-                            Verkeers Support B.V. helpt opdrachtgevers die een verkeersregelaar willen inhuren
-                            voor verkeersbegeleiding, tijdelijke verkeersmaatregelen en een veilige doorstroming.
-                            Met korte lijnen, duidelijke aansturing en betrouwbare bezetting ondersteunen wij
-                            projecten in infra, bouw, evenementen en calamiteiten.
+                            Verkeers Support B.V. levert gecertificeerde verkeersregelaars
+                            voor wegwerkzaamheden, evenementen, calamiteiten en tijdelijke verkeerssituaties door heel Nederland.
+                            Wij zorgen voor veilige verkeersdoorstroming, duidelijke communicatie en betrouwbare inzet op locatie.
                         </p>
                     </div>
                 </div>
-
-                {/*<div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">*/}
-                {/*    {[*/}
-                {/*        {*/}
-                {/*            title: "Gecertificeerde verkeersregelaars",*/}
-                {/*            text: "Professionele inzet voor verkeersveiligheid, verkeersbegeleiding en tijdelijke verkeersmaatregelen.",*/}
-                {/*        },*/}
-                {/*        {*/}
-                {/*            title: "Duidelijke aansturing",*/}
-                {/*            text: "Eén vast aanspreekpunt, snelle afstemming en heldere communicatie tijdens iedere opdracht.",*/}
-                {/*        },*/}
-                {/*        {*/}
-                {/*            title: "Betrouwbare bezetting",*/}
-                {/*            text: "24/7 inzetbaar voor infra, evenementen verkeer regelen en spoedopdrachten door heel Nederland.",*/}
-                {/*        },*/}
-                {/*    ].map((item) => (*/}
-                {/*        <article*/}
-                {/*            key={item.title}*/}
-                {/*            className="rounded-[24px] border border-border/60 bg-card p-5 shadow-elegant"*/}
-                {/*        >*/}
-                {/*            <h3 className="text-xl font-bold text-traffic-dark dark:text-white">*/}
-                {/*                {item.title}*/}
-                {/*            </h3>*/}
-                {/*            <p className="mb-0 mt-3 text-sm leading-7 text-muted-foreground sm:text-base">*/}
-                {/*                {item.text}*/}
-                {/*            </p>*/}
-                {/*        </article>*/}
-                {/*    ))}*/}
-                {/*</div>*/}
             </div>
         </section>
-    );
-};
-
-const ContactCard = ({
-                         icon,
-                         label,
-                         value,
-                         href,
-                     }: {
-    icon: React.ReactNode;
-    label: string;
-    value: string;
-    href?: string;
-}) => {
-    const inner = (
-        <div className="flex min-h-[92px] w-full items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-4 backdrop-blur-lg transition-colors duration-300 hover:bg-white/14 sm:gap-4 sm:px-5">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white/15 shadow-md">
-                {icon}
-            </div>
-
-            <div className="min-w-0 text-left">
-                <p className="mb-1 text-sm uppercase tracking-[0.14em] text-white/70">
-                    {label}
-                </p>
-                <p className="mb-0 break-words text-base font-semibold text-white sm:text-lg">
-                    {value}
-                </p>
-            </div>
-        </div>
-    );
-
-    return href ? (
-        <a
-            href={href}
-            className="block w-full rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:flex-1"
-        >
-            {inner}
-        </a>
-    ) : (
-        inner
     );
 };
 

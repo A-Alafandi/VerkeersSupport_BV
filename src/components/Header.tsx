@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Sun, Moon } from "lucide-react";
+import { Menu, X, Sun, Moon, Phone } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 
@@ -143,10 +143,10 @@ const Header = () => {
         location.pathname === "/" ? `#${hash}` : `/#${hash}`;
 
     const desktopLinkBase =
-        "relative inline-flex items-center py-2 text-sm xl:text-base font-medium transition-colors duration-300";
+        "relative inline-flex items-center rounded-lg px-3 py-2 text-sm xl:text-base font-medium transition-colors duration-200";
     const desktopLinkColor = useSolidHeader
-        ? "text-foreground hover:text-traffic-orange"
-        : "text-white/85 hover:text-white";
+        ? "text-foreground hover:bg-traffic-orange hover:text-white"
+        : "text-white/85 hover:bg-traffic-orange hover:text-white";
     const activeDesktopLink =
         "text-traffic-orange after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-full after:rounded-full after:bg-traffic-orange";
 
@@ -168,18 +168,29 @@ const Header = () => {
         >
             <div className="container py-3">
                 <div className="flex items-center justify-between gap-3 lg:gap-6">
-                    <Link
-                        to="/"
-                        className="flex min-w-0 items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:gap-3"
-                    >
-                        <span
-                            className={`truncate text-lg font-extrabold sm:text-xl xl:text-2xl ${
-                                useSolidHeader ? "text-foreground" : "text-white"
-                            }`}
+                    <div className="flex min-w-0 items-center gap-3">
+                        <Link
+                            to="/"
+                            className="flex min-w-0 items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
-               Verkeers<span className="text-traffic-orange">Support</span>
-            </span>
-                    </Link>
+                            <span
+                                className={`truncate text-lg font-extrabold sm:text-xl xl:text-2xl ${
+                                    useSolidHeader ? "text-foreground" : "text-white"
+                                }`}
+                            >
+                                Verkeers<span className="text-traffic-orange">Support</span>
+                            </span>
+                        </Link>
+
+                        <a
+                            href="tel:+31617038632"
+                            aria-label="Bel ons: +31 6 17038632"
+                            className="flex items-center gap-1.5 rounded-lg px-2 py-1 text-traffic-orange transition-colors hover:bg-traffic-orange hover:text-white lg:hidden"
+                        >
+                            <Phone className="h-4 w-4 shrink-0" />
+                            <span className="text-xs font-semibold sm:text-sm">+31 6 17038632</span>
+                        </a>
+                    </div>
 
                     <nav className="hidden items-center gap-4 lg:flex xl:gap-6">
                         {NAV.map((item) =>
@@ -208,18 +219,13 @@ const Header = () => {
                             )
                         )}
 
-                        <Button
-                            size="sm"
-                            className="ml-2 min-w-[110px] bg-traffic-orange text-white shadow-[0_0_24px_4px_hsl(var(--traffic-orange)/0.25)] hover:bg-traffic-orange/90 xl:min-w-[120px]"
-                            asChild
+                        <a
+                            href="tel:+31617038632"
+                            className={`${desktopLinkBase} ${desktopLinkColor} ml-2 gap-2`}
                         >
-                            <a
-                                href={anchorHref("contact")}
-                                onClick={(e) => onAnchorClick(e, "contact")}
-                            >
-                                Offerte aanvragen
-                            </a>
-                        </Button>
+                            <Phone className="h-4 w-4 shrink-0" />
+                            +31 6 17038632
+                        </a>
 
                         <Button
                             variant="ghost"
@@ -260,7 +266,7 @@ const Header = () => {
                 {mobileOpen && (
                     <nav
                         id="mobile-menu"
-                        className={`mt-4 space-y-2 rounded-xl border p-4 animate-fade-in-up lg:hidden ${mobileMenuClass}`}
+                        className={`mt-4 space-y-2 rounded-xl border p-4 animate-in fade-in-0 slide-in-from-top-2 duration-200 ease-out lg:hidden ${mobileMenuClass}`}
                     >
                         {NAV.map((item) =>
                             item.to ? (
@@ -293,14 +299,12 @@ const Header = () => {
                         )}
 
                         <Button
-                            className="mt-2 w-full bg-traffic-orange text-white hover:bg-traffic-orange/90"
+                            className="mt-2 w-full gap-2 bg-traffic-orange text-white hover:bg-traffic-orange/90"
                             asChild
                         >
-                            <a
-                                href={anchorHref("contact")}
-                                onClick={(e) => onAnchorClick(e, "contact")}
-                            >
-                                Offerte aanvragen
+                            <a href="tel:+31617038632">
+                                <Phone className="h-5 w-5" />
+                                Telefoon +31 6 17038632
                             </a>
                         </Button>
 

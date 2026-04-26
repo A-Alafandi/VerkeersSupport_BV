@@ -1,6 +1,6 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { PartyPopper, HardHat, MapPin, Users, ShieldCheck } from "lucide-react";
+import { PartyPopper, HardHat, MapPin, Users, ShieldCheck, GraduationCap } from "lucide-react";
 import type { ComponentType } from "react";
 
 type ServiceItem = {
@@ -34,6 +34,7 @@ const services: ServiceItem[] = [
         icon: MapPin,
         color: serviceIconColor,
     },
+
     {
         title: "Calamiteitenservice",
         description:
@@ -48,18 +49,24 @@ const services: ServiceItem[] = [
         icon: Users,
         color: serviceIconColor,
     },
+    {
+        title: "Opleidingen",
+        description:
+            "Wij bieden de opleiding Verkeersregelaar aan, waarmee je direct de juiste kennis en vaardigheden opdoet om te starten met werken.\n" +
+            "Binnenkort breiden we ons aanbod uit met andere opleidingen.",
+        icon: GraduationCap,
+        color: serviceIconColor,
+    },
 ];
 
-// Single flat grid: lg:grid-cols-6 where every card spans 2 columns.
-// Row 1 (cards 0-2): cols 1-2, 3-4, 5-6  → 3 even cards
-// Row 2 (cards 3-4): cols 2-3, 4-5        → 2 cards centered (col 1 and col 6 empty)
-// sm (2-col): card 2 (index 2) spans both cols, centered at half-width → balanced 2+1+2
+// 6 cards: 3+3 grid on lg (each card spans 2 of 6 cols), 2-col on sm
 const cardGridClasses: string[] = [
     "lg:col-span-2",
     "lg:col-span-2",
-    "sm:col-span-2 sm:justify-self-center sm:max-w-[calc(50%_-_0.75rem)] lg:col-span-2 lg:justify-self-stretch lg:max-w-none",
-    "lg:col-start-2 lg:col-span-2",
-    "lg:col-start-4 lg:col-span-2",
+    "lg:col-span-2",
+    "lg:col-span-2",
+    "lg:col-span-2",
+    "lg:col-span-2",
 ];
 
 const Services = () => {
@@ -68,7 +75,7 @@ const Services = () => {
             <div className="container">
                 <div className="text-center mb-12 max-w-3xl mx-auto motion-safe:animate-fade-in-up">
                     <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-traffic-dark dark:text-white mb-4 tracking-tight">
-                        Onze verkeersdiensten
+                        Onze diensten
                     </h2>
                     <p className="text-base sm:text-lg md:text-xl text-muted-foreground dark:text-white/80 max-w-3xl mx-auto leading-relaxed">
                         Verkeers Support B.V. verzorgt verkeersregelaars, verkeersbegeleiding en verkeersmaatregelen

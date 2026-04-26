@@ -213,7 +213,7 @@ const ContactForm = () => {
             Contact & Offerte
           </span>
                     <h2 className="mt-4 text-4xl font-black tracking-tight text-slate-900 dark:text-white sm:text-5xl">
-                        Laten we <span className="text-traffic-orange">kennismaken</span>
+                        Stuur ons een <span className="text-traffic-orange">bericht</span>
                     </h2>
                     <p className="mt-4 text-lg text-slate-600 dark:text-slate-400">
                         Hulp nodig bij verkeersbegeleiding? Ons team staat klaar voor snelle en professionele ondersteuning.

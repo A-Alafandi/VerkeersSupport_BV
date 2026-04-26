@@ -4,6 +4,8 @@ import { lazy, Suspense } from "react";
 import Index from "@/pages/Index";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
 import ScrollManager from "@/components/ScrollManager";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import { Toaster } from "@/components/ui/toaster";
 
 // Your files live under src/components (per your error path), so lazy import from there:
 const JobApplication = lazy(() => import("@/components/JobApplication"));
@@ -13,6 +15,8 @@ export function App() {
     return (
         <>
             <ScrollManager />
+            <WhatsAppButton />
+            <Toaster />
             <Routes>
                 <Route
                     path="/"

@@ -23,6 +23,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { toast } from "@/components/ui/toast";
 
 // --- Constants & Helpers ---
 const EMAIL_PATTERN = "^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$";
@@ -37,7 +38,7 @@ const isValidPdfFile = (selectedFile: File) => {
     );
 };
 
-const isAtLeast17 = (dateOfBirth: string) => {
+const isAtLeast18 = (dateOfBirth: string) => {
     if (!dateOfBirth) return false;
     const birthDate = new Date(`${dateOfBirth}T00:00:00`);
     if (Number.isNaN(birthDate.getTime())) return false;
@@ -48,7 +49,7 @@ const isAtLeast17 = (dateOfBirth: string) => {
         (today.getMonth() === birthDate.getMonth() &&
             today.getDate() >= birthDate.getDate());
     if (!hasHadBirthdayThisYear) age -= 1;
-    return age >= 17;
+    return age >= 18;
 };
 
 const formatSubmissionOrigin = () => {
@@ -91,13 +92,12 @@ export default function JobApplication() {
             formValues.name.trim().length >= 2 &&
             new RegExp(EMAIL_PATTERN).test(formValues.email.trim()) &&
             new RegExp(PHONE_PATTERN).test(formValues.phone.trim()) &&
-            isAtLeast17(formValues.dateOfBirth) &&
+            isAtLeast18(formValues.dateOfBirth) &&
             formValues.location.trim().length >= 2 &&
             formValues.experience.trim().length >= 20 &&
             formValues.website.trim() === "" &&
             turnstileToken.length > 0 &&
-            !!file &&
-            isValidPdfFile(file),
+            (!file || isValidPdfFile(file)),
         [formValues, turnstileToken, file]
     );
 
@@ -117,10 +117,10 @@ export default function JobApplication() {
         if (!new RegExp(EMAIL_PATTERN).test(formValues.email.trim())) next.email = "Ongeldig e-mailadres.";
         if (!new RegExp(PHONE_PATTERN).test(formValues.phone.trim())) next.phone = "Ongeldig telefoonnummer.";
         if (!formValues.dateOfBirth) next.dateOfBirth = "Geboortedatum verplicht.";
-        else if (!isAtLeast17(formValues.dateOfBirth)) next.dateOfBirth = "Minimaal 17 jaar vereist.";
+        else if (!isAtLeast18(formValues.dateOfBirth)) next.dateOfBirth = "Minimaal 18 jaar vereist.";
         if (formValues.location.trim().length < 2) next.location = "Woonplaats verplicht.";
         if (formValues.experience.trim().length < 20) next.experience = "Beschrijf uw ervaring uitgebreider.";
-        if (!file) next.file = "CV uploaden verplicht.";
+        if (file && !isValidPdfFile(file)) next.file = "Selecteer een geldige PDF (max. 5MB).";
         if (!turnstileToken) next.turnstile = "Bevestig dat u geen robot bent.";
         setErrors(next);
         return Object.keys(next).length === 0;
@@ -130,6 +130,19 @@ export default function JobApplication() {
         const { name, value } = e.target;
         setFormValues(prev => ({ ...prev, [name]: value }));
         if (errors[name]) setErrors(prev => { const n = { ...prev }; delete n[name]; return n; });
+
+        if (name === "dateOfBirth" && value.length === 10) {
+            if (!isAtLeast18(value)) {
+                toast.error("Te jong om te solliciteren", {
+                    id: "age-check",
+                    description: "Je moet minimaal 18 jaar oud zijn om je sollicitatie in te dienen.",
+                    duration: 6000,
+                    icon: "🚫",
+                });
+            } else {
+                toast.dismiss("age-check");
+            }
+        }
     };
 
     const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -145,14 +158,14 @@ export default function JobApplication() {
 
     const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        if (!validateForm() || !file) return;
+        if (!validateForm()) return;
         setSubmitting(true);
         try {
             const payload = new FormData();
             Object.entries(formValues).forEach(([key, val]) => payload.append(key, val.trim()));
             payload.append("turnstileToken", turnstileToken);
             payload.append("submissionOrigin", formatSubmissionOrigin());
-            payload.append("cv", file);
+            if (file) payload.append("cv", file);
 
             const response = await fetch("/api/job-application", { method: "POST", body: payload });
             const result = (await response.json()) as { success?: boolean; message?: string };
@@ -199,7 +212,7 @@ export default function JobApplication() {
                                     <div className="relative z-10 space-y-8">
                                         <div className="space-y-4">
                                             <h2 className="text-3xl font-black text-white lg:text-4xl leading-tight">
-                                                Laten we <span className="text-traffic-orange italic">kennismaken</span>
+                                                Klaar om aan de slag te <span className="text-traffic-orange italic">gaan?</span>
                                             </h2>
                                             <p className="text-slate-400 leading-relaxed">
                                                 Bij Verkeers Support B.V. sta je in de frontlinie van mobiliteit. We zoeken mensen die verantwoordelijkheid durven nemen.
@@ -256,7 +269,7 @@ export default function JobApplication() {
                                                 <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                                                     <FormInput label="Naam" name="name" icon={<User className="h-4 w-4" />} value={formValues.name} onChange={handleInputChange} placeholder="Jan de Vries" required error={errors.name} />
                                                     <FormInput label="E-mail" name="email" type="email" icon={<Mail className="h-4 w-4" />} value={formValues.email} onChange={handleInputChange} placeholder="jan@voorbeeld.nl" required error={errors.email} />
-                                                    <FormInput label="Telefoon" name="phone" type="tel" icon={<Phone className="h-4 w-4" />} value={formValues.phone} onChange={handleInputChange} placeholder="+31 6 12345678" required error={errors.phone} />
+                                                    <FormInput label="Telefoonnummer" name="phone" type="tel" icon={<Phone className="h-4 w-4" />} value={formValues.phone} onChange={handleInputChange} placeholder="+31 6 12345678" required error={errors.phone} />
                                                     <FormInput label="Geboortedatum" name="dateOfBirth" type="date" icon={<CalendarDays className="h-4 w-4" />} value={formValues.dateOfBirth} onChange={handleInputChange} required error={errors.dateOfBirth} />
                                                     <div className="md:col-span-2">
                                                         <FormInput label="Woonplaats" name="location" icon={<MapPin className="h-4 w-4" />} value={formValues.location} onChange={handleInputChange} placeholder="Bijv. Amsterdam" required error={errors.location} />
@@ -276,7 +289,7 @@ export default function JobApplication() {
                                             {/* Form Group 3: File Upload */}
                                             <div className="space-y-5">
                                                 <div className="flex items-center gap-3">
-                                                    <span className="text-xs font-black text-traffic-orange/40 uppercase tracking-widest">CV Upload</span>
+                                                    <span className="text-xs font-black text-traffic-orange/40 uppercase tracking-widest">CV Upload <span className="normal-case font-normal text-slate-400">(optioneel)</span></span>
                                                     <div className="h-px flex-1 bg-slate-100 dark:bg-white/5" />
                                                 </div>
                                                 <label

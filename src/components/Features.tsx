@@ -207,11 +207,11 @@ const Features = () => {
 
                 <div className="mb-8 text-center max-w-3xl mx-auto">
                     <p className="text-sm font-semibold uppercase tracking-[0.28em] text-traffic-orange">
-                        Waarom opdrachtgevers voor ons kiezen
+                        Waarom kiezen voor Verkeers Support B.V.?
                     </p>
-                    <h3 className="mt-2 text-2xl sm:text-3xl font-bold text-traffic-dark dark:text-white">
-                        Heldere samenwerking, vakkennis en snelle inzet
-                    </h3>
+                    <p className="text-base sm:text-lg text-muted-foreground dark:text-white/80">
+                        Bij verkeerssituaties telt betrouwbaarheid. Daarom werken wij met gecertificeerde verkeersregelaars, duidelijke communicatie en snelle planning.
+                        </p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
