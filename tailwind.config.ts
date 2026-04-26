@@ -426,6 +426,7 @@ const config: Config = {
                 // Reveal animations
                 'reveal-up': 'reveal-up 0.8s cubic-bezier(0.16, 1, 0.3, 1)',
                 'reveal-left': 'reveal-left 0.8s cubic-bezier(0.16, 1, 0.3, 1)',
+
             },
 
             // Enhanced z-index system
