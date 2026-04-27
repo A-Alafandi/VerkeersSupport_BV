@@ -280,10 +280,10 @@ export default function JobApplication() {
                                             {/* Form Group 2 */}
                                             <div className="space-y-5">
                                                 <div className="flex items-center gap-3">
-                                                    <span className="text-xs font-black text-traffic-orange/40 uppercase tracking-widest">Ervaring</span>
+                                                    <span className="text-xs font-black text-traffic-orange/40 uppercase tracking-widest">Motivatiebrief </span>
                                                     <div className="h-px flex-1 bg-slate-100 dark:bg-white/5" />
                                                 </div>
-                                                <FormTextarea label="Vertel ons over je achtergrond" name="experience" value={formValues.experience} onChange={handleInputChange} placeholder="Eerdere werkervaring of relevante vaardigheden..." minLength={20} required error={errors.experience} />
+                                                <FormTextarea label="Vertel ons over je werkervaring en expertise" name="experience" value={formValues.experience} onChange={handleInputChange} placeholder="Eerdere werkervaring of relevante vaardigheden..." minLength={20} required error={errors.experience} />
                                             </div>
 
                                             {/* Form Group 3: File Upload */}
