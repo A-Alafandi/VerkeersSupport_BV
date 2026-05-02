@@ -11,6 +11,12 @@ const Index = () => {
     const jsonLd = [
         {
             "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: SITE_NAME,
+            url: `${SITE_URL}/`,
+        },
+        {
+            "@context": "https://schema.org",
             "@type": "LocalBusiness",
             name: SITE_NAME,
             url: SITE_URL,
@@ -24,7 +30,7 @@ const Index = () => {
                 "@type": "ImageObject",
                 url: `${SITE_URL}/og-image.png`,
                 width: 1200,
-                height: 630,
+                height: 800,
             },
             description:
                 "Verkeers Support B.V. levert gecertificeerde verkeersregelaars, verkeersbegeleiding en tijdelijke verkeersmaatregelen door heel Nederland.",
