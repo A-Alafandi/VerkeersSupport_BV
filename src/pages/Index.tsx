@@ -18,19 +18,26 @@ const Index = () => {
         {
             "@context": "https://schema.org",
             "@type": "LocalBusiness",
+            "@id": `${SITE_URL}/#localbusiness`,
             name: SITE_NAME,
             url: SITE_URL,
             telephone: "+31 6 17038632",
             email: "info@verkeersupport.nl",
-            areaServed: {
-                "@type": "Country",
-                name: "Nederland",
+            logo: {
+                "@type": "ImageObject",
+                url: `${SITE_URL}/favicon-48x48.png`,
+                width: 48,
+                height: 48,
             },
             image: {
                 "@type": "ImageObject",
                 url: `${SITE_URL}/og-image.png`,
                 width: 1200,
                 height: 800,
+            },
+            areaServed: {
+                "@type": "Country",
+                name: "Nederland",
             },
             description:
                 "Verkeers Support B.V. levert gecertificeerde verkeersregelaars, verkeersbegeleiding en tijdelijke verkeersmaatregelen door heel Nederland.",
@@ -46,17 +53,13 @@ const Index = () => {
                 "verkeersveiligheid",
                 "evenementen verkeer regelen",
             ],
-            sameAs: [SITE_URL],
+            sameAs: [`${SITE_URL}/`],
         },
         {
             "@context": "https://schema.org",
             "@type": "Service",
             serviceType: "Verkeersregelaars, verkeersbegeleiding en verkeersmaatregelen",
-            provider: {
-                "@type": "LocalBusiness",
-                name: SITE_NAME,
-                url: SITE_URL,
-            },
+            provider: { "@id": `${SITE_URL}/#localbusiness` },
             areaServed: {
                 "@type": "Country",
                 name: "Nederland",
