@@ -55,7 +55,7 @@ const Clients = () => {
 
                 <div className="mb-12 max-w-3xl mx-auto text-center motion-safe:animate-fade-in-up">
                     <p className="mb-3 text-sm font-semibold uppercase tracking-[0.28em] text-traffic-orange">
-                        Klanten &amp; partners
+                        onze partners
                     </p>
                     <h2 className="mt-2 mb-4 text-3xl font-bold tracking-tight text-traffic-dark dark:text-white sm:text-4xl md:text-5xl">
                         Met wie werken  <span className="text-traffic-orange">wij</span>?
