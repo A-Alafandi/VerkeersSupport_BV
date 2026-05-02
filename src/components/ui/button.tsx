@@ -22,6 +22,14 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
         hero: "bg-gradient-hero text-white hover:shadow-elegant hover:scale-105 border-0",
         contact: "bg-secondary text-secondary-foreground hover:bg-secondary/90 shadow-md hover:shadow-lg",
+        // Tertiary / traffic-orange variants — use these for all CTA orange buttons
+        orange:
+          "bg-traffic-orange text-white font-semibold shadow-[0_0_20px_2px_hsl(var(--traffic-orange)/0.3)] hover:bg-traffic-orange/90 hover:text-white hover:shadow-[0_0_28px_4px_hsl(var(--traffic-orange)/0.45)] hover:scale-[1.02] active:scale-[0.99]",
+        "orange-outline":
+          "border-2 border-traffic-orange text-traffic-orange bg-transparent hover:bg-traffic-orange hover:text-white active:scale-[0.99]",
+        // White border/text for use over dark hero images
+        "hero-outline":
+          "border border-white/30 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white active:scale-[0.99]",
       },
       size: {
         default: "h-10 px-4 py-2",

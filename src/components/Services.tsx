@@ -74,8 +74,11 @@ const Services = () => {
         <section id="diensten" className="py-16 sm:py-24 bg-white dark:bg-traffic-dark/90">
             <div className="container">
                 <div className="text-center mb-12 max-w-3xl mx-auto motion-safe:animate-fade-in-up">
-                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-traffic-dark dark:text-white mb-4 tracking-tight">
-                        Onze diensten
+                    <p className="mb-3 text-sm font-semibold uppercase tracking-[0.28em] text-traffic-orange">
+                        Onze expertise
+                    </p>
+                    <h2 className="mt-2 mb-4 text-3xl font-bold tracking-tight text-traffic-dark dark:text-white sm:text-4xl md:text-5xl">
+                        Onze <span className="text-traffic-orange">diensten</span>
                     </h2>
                     <p className="text-base sm:text-lg md:text-xl text-muted-foreground dark:text-white/80 max-w-3xl mx-auto leading-relaxed">
                         Verkeers Support B.V. verzorgt verkeersregelaars, verkeersbegeleiding en verkeersmaatregelen

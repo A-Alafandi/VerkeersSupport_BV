@@ -57,6 +57,11 @@ const config: Config = {
                     foreground: 'hsl(var(--accent-foreground))',
                     muted: 'hsl(var(--accent-muted))',
                 },
+                tertiary: {
+                    DEFAULT: 'hsl(var(--tertiary))',
+                    foreground: 'hsl(var(--tertiary-foreground))',
+                    muted: 'hsl(var(--tertiary-muted))',
+                },
                 muted: {
                     DEFAULT: 'hsl(var(--muted))',
                     foreground: 'hsl(var(--muted-foreground))',

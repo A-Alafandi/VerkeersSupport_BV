@@ -60,7 +60,8 @@ const Hero = () => {
                     <div className="flex flex-wrap justify-center gap-3 motion-safe:animate-fade-in [animation-delay:600ms] sm:gap-4">
                         <Button
                             size="default"
-                            className="gap-2 bg-traffic-orange px-5 text-sm text-white shadow-[0_0_24px_4px_hsl(var(--traffic-orange)/0.35)] hover:bg-traffic-orange/90 sm:h-12 sm:px-8 sm:text-base"
+                            variant="orange"
+                            className="px-5 text-sm sm:h-12 sm:px-8 sm:text-base"
                             asChild
                         >
                             <a href="#contact">
@@ -71,8 +72,8 @@ const Hero = () => {
 
                         <Button
                             size="default"
-                            variant="outline"
-                            className="gap-2 border-white/30 bg-white/10 px-5 text-sm text-white hover:bg-white/20 hover:text-white sm:h-12 sm:px-8 sm:text-base"
+                            variant="hero-outline"
+                            className="px-5 text-sm sm:h-12 sm:px-8 sm:text-base"
                             asChild
                         >
                             <a href="tel:+31634550322">
@@ -96,13 +97,13 @@ const Hero = () => {
             <div className="container py-12 sm:py-16">
                 <div className="grid gap-8 md:grid-cols-12">
                     <div className="md:col-span-5">
-                        <h2 className="text-2xl font-bold leading-tight text-traffic-dark sm:text-3xl md:text-4xl">
-                            Veiligheid en duidelijke aansturing in verkeersregeling
+                        <h2 className="mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl md:text-4xl">
+                            Veiligheid en duidelijke <span className="text-traffic-orange">aansturing</span> in verkeersregeling
                         </h2>
                     </div>
 
                     <div className="md:col-span-7">
-                        <p className="text-base leading-8 text-traffic-dark/80 sm:text-lg">
+                        <p className="text-base leading-8 text-muted-foreground sm:text-lg">
                             Verkeers Support B.V. levert gecertificeerde verkeersregelaars
                             voor wegwerkzaamheden, evenementen, calamiteiten en tijdelijke verkeerssituaties door heel Nederland.
                             Wij zorgen voor veilige verkeersdoorstroming, duidelijke communicatie en betrouwbare inzet op locatie.

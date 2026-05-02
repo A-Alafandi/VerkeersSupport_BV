@@ -76,7 +76,7 @@ export default function PrivacyPolicy() {
                         <div className="mt-10 space-y-8">
                             {sections.map((section) => (
                                 <section key={section.title} className="space-y-4">
-                                    <h2 className="text-2xl font-bold text-traffic-dark dark:text-white">{section.title}</h2>
+                                    <h2 className="text-2xl font-bold text-foreground">{section.title}</h2>
                                     <ul className="space-y-3 pl-5 text-base text-muted-foreground">
                                         {section.items.map((item) => (
                                             <li key={item}>{item}</li>
@@ -87,7 +87,7 @@ export default function PrivacyPolicy() {
                         </div>
 
                         <section className="mt-10 space-y-4">
-                            <h2 className="text-2xl font-bold text-traffic-dark dark:text-white">Uw rechten en contact</h2>
+                            <h2 className="text-2xl font-bold text-foreground">Uw rechten en contact</h2>
                             <p className="text-base text-muted-foreground">
                                 U kunt een verzoek doen om uw gegevens in te zien, te corrigeren of te laten verwijderen.
                                 Voor privacyvragen kunt u contact opnemen via{" "}

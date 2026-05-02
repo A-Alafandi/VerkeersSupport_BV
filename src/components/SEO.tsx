@@ -38,7 +38,7 @@ export function SEO({
             <meta property="og:url" content={canonical} />
             <meta property="og:image" content={image} />
             <meta property="og:image:width" content="1200" />
-            <meta property="og:image:height" content="630" />
+            <meta property="og:image:height" content="800" />
             <meta property="og:image:alt" content={title} />
 
             <meta name="twitter:card" content="summary_large_image" />

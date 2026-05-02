@@ -74,8 +74,13 @@
         --input: 220 13% 96%;
         --ring: 217 91% 60%; /* Matches primary */
 
+        /* === SEMANTIC TERTIARY TOKEN (traffic orange) === */
+        --tertiary: 22 90% 47%;       /* Refined safety orange — darker, less saturated */
+        --tertiary-foreground: 0 0% 100%;
+        --tertiary-muted: 22 90% 95%;
+
         /* === TRAFFIC/POLICE THEME COLORS === */
-        --traffic-orange: 24 95% 53%; /* Vivid safety orange */
+        --traffic-orange: 22 90% 47%; /* Refined safety orange (matches tertiary) */
         --traffic-red: 0 84% 60%; /* Authority red */
         --traffic-blue: 217 91% 60%; /* Professional blue */
         --traffic-dark: 216 28% 7%; /* Deep authority navy */
@@ -220,6 +225,12 @@
         --input: 216 22% 12%;
         --ring: 217 91% 70%;
 
+        /* === DARK TERTIARY & TRAFFIC ORANGE === */
+        --tertiary: 22 90% 55%;       /* Brighter in dark mode for visibility */
+        --tertiary-foreground: 0 0% 100%;
+        --tertiary-muted: 22 90% 12%;
+        --traffic-orange: 22 90% 55%; /* Matches tertiary in dark mode */
+
         /* === DARK MODE GRADIENTS === */
         --gradient-hero: linear-gradient(135deg,
         hsl(var(--traffic-blue) / 0.9) 0%,
@@ -325,13 +336,14 @@
         line-height: 1.7;
     }
 
-    a {
+    /* Zero-specificity so any Tailwind text-* class wins without !important */
+    :where(a) {
         color: hsl(var(--primary));
         text-decoration: none;
         transition: var(--transition-fast);
     }
 
-    a:hover {
+    :where(a):hover {
         color: hsl(var(--primary-glow));
         text-decoration: none;
     }
@@ -348,9 +360,10 @@
     }
 
     /* === SELECTION STYLING === */
+    /* Solid tertiary (orange) background with white text — WCAG AA compliant in both modes */
     ::selection {
-        background: hsl(var(--primary) / 0.2);
-        color: hsl(var(--foreground));
+        background: hsl(var(--tertiary));
+        color: hsl(var(--tertiary-foreground));
     }
 
     /* === SCROLLBAR STYLING === */

@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Menu, X, Sun, Moon, Phone } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { BrandMark } from "@/components/BrandMark";
 
 type NavItem = { label: string; to?: string; hash?: string };
 
@@ -171,8 +172,14 @@ const Header = () => {
                     <div className="flex min-w-0 items-center gap-3">
                         <Link
                             to="/"
-                            className="flex min-w-0 items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            className="flex min-w-0 items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
+                            <BrandMark
+                                size={34}
+                                className={`shrink-0 transition-colors duration-300 ${
+                                    useSolidHeader ? "text-foreground" : "text-white"
+                                }`}
+                            />
                             <span
                                 className={`truncate text-lg font-extrabold sm:text-xl xl:text-2xl ${
                                     useSolidHeader ? "text-foreground" : "text-white"
@@ -188,7 +195,8 @@ const Header = () => {
                             className="flex items-center gap-1.5 rounded-lg px-2 py-1 text-traffic-orange transition-colors hover:bg-traffic-orange hover:text-white lg:hidden"
                         >
                             <Phone className="h-4 w-4 shrink-0" />
-                            <span className="text-xs font-semibold sm:text-sm">+31 6 17038632</span>
+                            {/* Hide number text on xs so it doesn't crowd the brand name */}
+                            <span className="hidden text-xs font-semibold sm:inline sm:text-sm">+31 6 17038632</span>
                         </a>
                     </div>
 
@@ -299,7 +307,8 @@ const Header = () => {
                         )}
 
                         <Button
-                            className="mt-2 w-full gap-2 bg-traffic-orange text-white hover:bg-traffic-orange/90"
+                            variant="orange"
+                            className="mt-2 w-full gap-2"
                             asChild
                         >
                             <a href="tel:+31617038632">

@@ -1,22 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://verkeersupport.nl/</loc>
+    <loc>https://www.verkeersupport.nl/</loc>
+    <lastmod>2026-05-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.verkeersupport.nl/og-image.png</image:loc>
+      <image:title>Verkeers Support B.V. — Gecertificeerde verkeersregelaars in Nederland</image:title>
+    </image:image>
   </url>
   <url>
-    <loc>https://verkeersupport.nl/opleiding</loc>
+    <loc>https://www.verkeersupport.nl/opleiding</loc>
+    <lastmod>2026-05-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://verkeersupport.nl/vacatures</loc>
+    <loc>https://www.verkeersupport.nl/vacatures</loc>
+    <lastmod>2026-05-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://verkeersupport.nl/privacybeleid</loc>
+    <loc>https://www.verkeersupport.nl/privacybeleid</loc>
+    <lastmod>2026-05-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

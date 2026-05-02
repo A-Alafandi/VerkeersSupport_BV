@@ -23,8 +23,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { toast } from "@/components/ui/toast";
-
 // --- Constants & Helpers ---
 const EMAIL_PATTERN = "^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$";
 const PHONE_PATTERN = "^(\\+|00)?[0-9][0-9\\s()\\-]{7,16}[0-9]$";
@@ -37,6 +35,8 @@ const isValidPdfFile = (selectedFile: File) => {
         selectedFile.type === "application/pdf"
     );
 };
+
+const wordCount = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 
 const isAtLeast18 = (dateOfBirth: string) => {
     if (!dateOfBirth) return false;
@@ -94,7 +94,7 @@ export default function JobApplication() {
             new RegExp(PHONE_PATTERN).test(formValues.phone.trim()) &&
             isAtLeast18(formValues.dateOfBirth) &&
             formValues.location.trim().length >= 2 &&
-            formValues.experience.trim().length >= 20 &&
+            wordCount(formValues.experience) >= 7 &&
             formValues.website.trim() === "" &&
             turnstileToken.length > 0 &&
             (!file || isValidPdfFile(file)),
@@ -119,7 +119,7 @@ export default function JobApplication() {
         if (!formValues.dateOfBirth) next.dateOfBirth = "Geboortedatum verplicht.";
         else if (!isAtLeast18(formValues.dateOfBirth)) next.dateOfBirth = "Minimaal 18 jaar vereist.";
         if (formValues.location.trim().length < 2) next.location = "Woonplaats verplicht.";
-        if (formValues.experience.trim().length < 20) next.experience = "Beschrijf uw ervaring uitgebreider.";
+        if (wordCount(formValues.experience) < 7) next.experience = "Beschrijf uw ervaring in minimaal 7 woorden.";
         if (file && !isValidPdfFile(file)) next.file = "Selecteer een geldige PDF (max. 5MB).";
         if (!turnstileToken) next.turnstile = "Bevestig dat u geen robot bent.";
         setErrors(next);
@@ -133,14 +133,9 @@ export default function JobApplication() {
 
         if (name === "dateOfBirth" && value.length === 10) {
             if (!isAtLeast18(value)) {
-                toast.error("Te jong om te solliciteren", {
-                    id: "age-check",
-                    description: "Je moet minimaal 18 jaar oud zijn om je sollicitatie in te dienen.",
-                    duration: 6000,
-                    icon: "🚫",
-                });
+                setErrors(prev => ({ ...prev, dateOfBirth: "Je moet minimaal 18 jaar oud zijn om te solliciteren." }));
             } else {
-                toast.dismiss("age-check");
+                setErrors(prev => { const n = { ...prev }; delete n.dateOfBirth; return n; });
             }
         }
     };
@@ -228,7 +223,7 @@ export default function JobApplication() {
                                             ].map((item, i) => (
                                                 <div key={i} className="group flex items-center gap-4">
                                                     <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-traffic-orange/10 text-traffic-orange transition-colors group-hover:bg-traffic-orange group-hover:text-white">
-                                                        <item.icon className="h-5 w-5" />
+                                                        <item.icon className="h-5 w-5" aria-hidden="true" />
                                                     </div>
                                                     <div>
                                                         <p className="text-xs font-bold uppercase tracking-widest text-slate-500">{item.title}</p>
@@ -250,11 +245,11 @@ export default function JobApplication() {
                                     {submitted ? (
                                         <div className="flex h-full flex-col items-center justify-center py-12 text-center animate-in fade-in zoom-in duration-500">
                                             <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-green-100 text-green-600 dark:bg-green-900/30">
-                                                <CheckCircle2 className="h-10 w-10" />
+                                                <CheckCircle2 className="h-10 w-10" aria-hidden="true" />
                                             </div>
-                                            <h3 className="text-3xl font-bold text-slate-900 dark:text-white leading-tight">Sollicitatie Ontvangen!</h3>
-                                            <p className="mt-4 text-slate-600 dark:text-slate-400">Bedankt voor je interesse. We nemen binnen 3 werkdagen contact met je op.</p>
-                                            <Button variant="outline" onClick={() => setSubmitted(false)} className="mt-8 rounded-xl border-traffic-orange text-traffic-orange hover:bg-traffic-orange hover:text-white transition-all">
+                                            <h3 className="text-3xl font-bold text-foreground leading-tight">Sollicitatie Ontvangen!</h3>
+                                            <p className="mt-4 text-muted-foreground">Bedankt voor je interesse. We nemen binnen 3 werkdagen contact met je op.</p>
+                                            <Button variant="orange-outline" onClick={() => setSubmitted(false)} className="mt-8 rounded-xl">
                                                 Nieuwe sollicitatie
                                             </Button>
                                         </div>
@@ -263,7 +258,7 @@ export default function JobApplication() {
                                             {/* Form Group 1 */}
                                             <div className="space-y-5">
                                                 <div className="flex items-center gap-3">
-                                                    <span className="text-xs font-black text-traffic-orange/40 uppercase tracking-widest">Persoonlijke Gegevens</span>
+                                                    <span className="text-xs font-black text-traffic-orange uppercase tracking-widest">Persoonlijke Gegevens</span>
                                                     <div className="h-px flex-1 bg-slate-100 dark:bg-white/5" />
                                                 </div>
                                                 <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -280,16 +275,16 @@ export default function JobApplication() {
                                             {/* Form Group 2 */}
                                             <div className="space-y-5">
                                                 <div className="flex items-center gap-3">
-                                                    <span className="text-xs font-black text-traffic-orange/40 uppercase tracking-widest">Motivatiebrief </span>
+                                                    <span className="text-xs font-black text-traffic-orange uppercase tracking-widest">Motivatiebrief </span>
                                                     <div className="h-px flex-1 bg-slate-100 dark:bg-white/5" />
                                                 </div>
-                                                <FormTextarea label="Vertel ons over je werkervaring en expertise" name="experience" value={formValues.experience} onChange={handleInputChange} placeholder="Eerdere werkervaring of relevante vaardigheden..." minLength={20} required error={errors.experience} />
+                                                <FormTextarea label="Vertel ons over je werkervaring en expertise" name="experience" value={formValues.experience} onChange={handleInputChange} placeholder="Eerdere werkervaring of relevante vaardigheden..." required error={errors.experience} hint="Minimaal 7 woorden" />
                                             </div>
 
                                             {/* Form Group 3: File Upload */}
                                             <div className="space-y-5">
                                                 <div className="flex items-center gap-3">
-                                                    <span className="text-xs font-black text-traffic-orange/40 uppercase tracking-widest">CV Upload <span className="normal-case font-normal text-slate-400">(optioneel)</span></span>
+                                                    <span className="text-xs font-black text-traffic-orange uppercase tracking-widest">CV Upload <span className="normal-case font-normal text-slate-400">(optioneel)</span></span>
                                                     <div className="h-px flex-1 bg-slate-100 dark:bg-white/5" />
                                                 </div>
                                                 <label
@@ -297,10 +292,10 @@ export default function JobApplication() {
                                                     className={`group relative flex cursor-pointer flex-col items-center overflow-hidden rounded-2xl border-2 border-dashed p-8 text-center transition-all sm:p-10 focus-within:ring-2 focus-within:ring-traffic-orange focus-within:ring-offset-2 ${file ? "border-green-500/50 bg-green-50/30 dark:bg-green-900/10" : "border-slate-200 hover:border-traffic-orange/50 hover:bg-slate-50 dark:border-white/10 dark:hover:bg-white/5"}`}
                                                 >
                                                     <div className={`mb-4 flex h-16 w-16 items-center justify-center rounded-2xl transition-transform group-hover:scale-105 ${file ? "bg-green-100 text-green-600" : "bg-slate-100 text-slate-500 dark:bg-white/5"}`}>
-                                                        {file ? <CheckCircle2 className="h-8 w-8" /> : <Upload className="h-8 w-8" />}
+                                                        {file ? <CheckCircle2 className="h-8 w-8" aria-hidden="true" /> : <Upload className="h-8 w-8" aria-hidden="true" />}
                                                     </div>
-                                                    <p className="text-lg font-bold text-slate-900 dark:text-white">{file ? file.name : "Klik om je CV te uploaden"}</p>
-                                                    <p className="text-sm text-slate-500 mt-1 uppercase tracking-wider font-medium">Alleen PDF, max 5 MB</p>
+                                                    <p className="text-lg font-bold text-foreground">{file ? file.name : "Klik om je CV te uploaden"}</p>
+                                                    <p className="text-sm text-muted-foreground mt-1 uppercase tracking-wider font-medium">Alleen PDF, max 5 MB</p>
                                                     <input
                                                         id="cv-upload"
                                                         ref={fileInputRef}
@@ -329,8 +324,9 @@ export default function JobApplication() {
                                                     </div>
                                                     <Button
                                                         type="submit"
+                                                        variant="orange"
                                                         disabled={!isFormReady || submitting}
-                                                        className="group w-full lg:w-auto h-14 rounded-xl bg-traffic-orange px-10 text-lg font-bold text-white transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 dark:hover:bg-traffic-orange/90"
+                                                        className="group w-full lg:w-auto h-14 rounded-xl px-10 text-lg font-bold"
                                                     >
                                                         {submitting ? "Verzenden..." : "Solliciteer Nu"}
                                                         {!submitting && <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />}
@@ -354,7 +350,7 @@ export default function JobApplication() {
 
 const FormInput = ({ label, icon, error, ...props }: any) => (
     <div className="space-y-2">
-        <label className="text-sm font-bold text-slate-700 dark:text-slate-300">
+        <label className="text-sm font-bold text-foreground">
             {label} <span className="text-traffic-orange">*</span>
         </label>
         <div className="relative">
@@ -370,9 +366,9 @@ const FormInput = ({ label, icon, error, ...props }: any) => (
     </div>
 );
 
-const FormTextarea = ({ label, error, ...props }: any) => (
+const FormTextarea = ({ label, error, hint, ...props }: any) => (
     <div className="space-y-2">
-        <label className="text-sm font-bold text-slate-700 dark:text-slate-300">
+        <label className="text-sm font-bold text-foreground">
             {label} <span className="text-traffic-orange">*</span>
         </label>
         <Textarea
@@ -381,6 +377,9 @@ const FormTextarea = ({ label, error, ...props }: any) => (
                 error ? "border-red-500 focus:border-red-500 focus:ring-red-500/10" : ""
             }`}
         />
-        {error && <p className="text-[10px] text-red-500 font-bold uppercase tracking-wider">{error}</p>}
+        {error
+            ? <p className="text-[10px] text-red-500 font-bold uppercase tracking-wider">{error}</p>
+            : hint && <p className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider">{hint}</p>
+        }
     </div>
 );

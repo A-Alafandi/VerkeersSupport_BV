@@ -82,11 +82,11 @@ export default function Course() {
                 description="Word in drie dagen voorbereid op een veilige en professionele inzet als verkeersregelaar, met duidelijke theorie, persoonlijke begeleiding en officiële certificering."
                 actions={
                     <>
-                        <Button asChild size="lg" className="w-full sm:w-auto bg-traffic-orange text-white hover:bg-traffic-orange/90">
+                        <Button asChild variant="orange" size="lg" className="w-full sm:w-auto">
                             <a href="#aanmelden">Meld je aan</a>
                         </Button>
 
-                        <Button asChild variant="outline" size="lg" className="w-full sm:w-auto border-white/60 bg-white/10 text-white hover:bg-white/20">
+                        <Button asChild variant="hero-outline" size="lg" className="w-full sm:w-auto">
                             <Link to="/#contact">Vragen? Neem contact op</Link>
                         </Button>
                     </>
@@ -137,7 +137,7 @@ export default function Course() {
                             <Card key={title} className="border border-border/60 bg-[hsl(var(--card))] shadow-elegant">
                                 <CardHeader className="items-center">
                                     <div className={`w-12 h-12 rounded-xl flex items-center justify-center shadow-glow mb-3 ${iconWrapperClassName}`}>
-                                        <Icon className="w-6 h-6 text-white" />
+                                        <Icon className="w-6 h-6 text-white" aria-hidden="true" />
                                     </div>
 
                                     <CardTitle className="text-center">{title}</CardTitle>
@@ -165,7 +165,7 @@ export default function Course() {
                         </p>
 
                         <div className="mt-6 flex flex-col justify-center gap-4 sm:flex-row">
-                            <Button asChild size="lg" className="w-full sm:w-auto bg-traffic-orange text-white hover:bg-traffic-orange/90">
+                            <Button asChild variant="orange" size="lg" className="w-full sm:w-auto">
                                 <Link to="/#contact">Aanmelden of informatie aanvragen</Link>
                             </Button>
 

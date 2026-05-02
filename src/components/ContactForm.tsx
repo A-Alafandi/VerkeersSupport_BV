@@ -212,10 +212,10 @@ const ContactForm = () => {
           <span className="inline-block rounded-full bg-traffic-orange/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-traffic-orange">
             Contact & Offerte
           </span>
-                    <h2 className="mt-4 text-4xl font-black tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+                    <h2 className="mt-4 text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
                         Stuur ons een <span className="text-traffic-orange">bericht</span>
                     </h2>
-                    <p className="mt-4 text-lg text-slate-600 dark:text-slate-400">
+                    <p className="mt-4 text-lg text-muted-foreground">
                         Hulp nodig bij verkeersbegeleiding? Ons team staat klaar voor snelle en professionele ondersteuning.
                     </p>
                 </div>
@@ -234,19 +234,19 @@ const ContactForm = () => {
 
                                     <div className="mt-10 space-y-6">
                                         <ContactDetail
-                                            icon={<Phone className="h-5 w-5" />}
+                                            icon={<Phone className="h-5 w-5" aria-hidden="true" />}
                                             title="Telefoon"
                                             value="+31 6 17038632"
                                             href="tel:+31617038632"
                                         />
                                         <ContactDetail
-                                            icon={<Mail className="h-5 w-5" />}
+                                            icon={<Mail className="h-5 w-5" aria-hidden="true" />}
                                             title="E-mail"
                                             value="info@verkeersupport.nl"
                                             href="mailto:info@verkeersupport.nl"
                                         />
                                         <ContactDetail
-                                            icon={<MapPin className="h-5 w-5" />}
+                                            icon={<MapPin className="h-5 w-5" aria-hidden="true" />}
                                             title="Locatie"
                                             value="Landelijk inzetbaar (NL)"
                                         />
@@ -254,7 +254,7 @@ const ContactForm = () => {
 
                                     <div className="mt-12 rounded-2xl bg-white/5 p-6 border border-white/10 backdrop-blur-sm">
                                         <div className="flex items-center gap-3 text-traffic-orange">
-                                            <CheckCircle2 className="h-5 w-5" />
+                                            <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
                                             <span className="font-bold">Binnen 24 uur reactie</span>
                                         </div>
                                         <p className="mt-2 text-sm text-slate-400 leading-relaxed">
@@ -272,14 +272,14 @@ const ContactForm = () => {
                                 {submitted ? (
                                     <div className="flex h-full flex-col items-center justify-center py-12 text-center animate-in fade-in zoom-in duration-500">
                                         <div className="flex h-20 w-20 items-center justify-center rounded-full bg-green-100 text-green-600 dark:bg-green-900/30">
-                                            <CheckCircle2 className="h-10 w-10" />
+                                            <CheckCircle2 className="h-10 w-10" aria-hidden="true" />
                                         </div>
-                                        <h3 className="mt-6 text-2xl font-bold text-slate-900 dark:text-white">Bericht Verzonden!</h3>
-                                        <p className="mt-2 text-slate-600 dark:text-slate-400">Uw aanvraag is succesvol verstuurd. Wij nemen zo snel mogelijk contact met u op.</p>
+                                        <h3 className="mt-6 text-2xl font-bold text-foreground">Bericht Verzonden!</h3>
+                                        <p className="mt-2 text-muted-foreground">Uw aanvraag is succesvol verstuurd. Wij nemen zo snel mogelijk contact met u op.</p>
                                         <Button
-                                            variant="outline"
+                                            variant="orange-outline"
                                             onClick={() => setSubmitted(false)}
-                                            className="mt-8 rounded-xl border-traffic-orange text-traffic-orange hover:bg-traffic-orange hover:text-white"
+                                            className="mt-8 rounded-xl"
                                         >
                                             Nieuw bericht
                                         </Button>
@@ -302,7 +302,7 @@ const ContactForm = () => {
                                         />
 
                                         <div className="space-y-4">
-                                            <p className="text-sm font-bold uppercase tracking-wider text-slate-500">Ik ben een...</p>
+                                            <p className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Ik ben een...</p>
                                             <div className="grid grid-cols-2 gap-4">
                                                 {REQUESTER_TYPES.map((type) => (
                                                     <label
@@ -343,7 +343,7 @@ const ContactForm = () => {
                                         </div>
 
                                         <div className="space-y-2">
-                                            <label htmlFor="message" className="text-sm font-bold text-slate-700 dark:text-slate-300">Bericht</label>
+                                            <label htmlFor="message" className="text-sm font-bold text-foreground">Bericht</label>
                                             <Textarea
                                                 id="message"
                                                 name="message"
@@ -369,14 +369,16 @@ const ContactForm = () => {
                                             </div>
                                         )}
 
-                                        <p className="text-sm text-slate-500 dark:text-slate-400">
+                                        <p className="text-sm text-muted-foreground">
                                             Velden met een <span className="text-traffic-orange">*</span> zijn verplicht.
                                         </p>
 
                                         <Button
                                             type="submit"
+                                            variant="orange"
+                                            size="xl"
                                             disabled={submitting}
-                                            className="group h-14 w-full rounded-xl bg-traffic-orange text-lg font-bold text-white transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50"
+                                            className="group w-full rounded-xl text-lg"
                                         >
                                             {submitting ? "Verzenden..." : "Aanvraag Versturen"}
                                             <Send className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
@@ -411,7 +413,7 @@ const ContactDetail = ({ icon, title, value, href }: { icon: React.ReactNode; ti
 
 const FormInput = ({ label, name, required = false, ...props }: any) => (
     <div className="space-y-2">
-        <label htmlFor={name} className="text-sm font-bold text-slate-700 dark:text-slate-300">
+        <label htmlFor={name} className="text-sm font-bold text-foreground">
             {label} {required && <span className="text-traffic-orange">*</span>}
         </label>
         <Input

@@ -102,8 +102,11 @@ const Features = () => {
         <section id="over-ons" className="py-16 sm:py-20 bg-white dark:bg-traffic-dark/90">
             <div className="container">
                 <div className="text-center mb-12 max-w-3xl mx-auto motion-safe:animate-fade-in-up">
-                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-traffic-dark dark:text-white mb-6">
-                        Over Verkeers<span className="text-traffic-orange"> Support</span>
+                    <p className="mb-3 text-sm font-semibold uppercase tracking-[0.28em] text-traffic-orange">
+                        Wie zijn wij?
+                    </p>
+                    <h2 className="mt-2 mb-4 text-3xl font-bold tracking-tight text-traffic-dark dark:text-white sm:text-4xl md:text-5xl">
+                        Over Verkeers<span className="text-traffic-orange">Support</span>
                     </h2>
                     <p className="text-base sm:text-lg text-muted-foreground dark:text-white/80">
                         Met gecertificeerde verkeersregelaars, heldere communicatie en flexibele inzet zorgen wij voor
@@ -206,12 +209,15 @@ const Features = () => {
                 </div>
 
                 <div className="mb-8 text-center max-w-3xl mx-auto">
-                    <p className="text-sm font-semibold uppercase tracking-[0.28em] text-traffic-orange">
-                        Waarom kiezen voor Verkeers Support B.V.?
+                    <p className="mb-3 text-sm font-semibold uppercase tracking-[0.28em] text-traffic-orange">
+                        Onze voordelen
                     </p>
+                    <h3 className="mt-2 mb-4 text-2xl font-bold tracking-tight text-traffic-dark dark:text-white sm:text-3xl">
+                        Waarom kiezen voor Verkeers<span className="text-traffic-orange">Support</span>?
+                    </h3>
                     <p className="text-base sm:text-lg text-muted-foreground dark:text-white/80">
                         Bij verkeerssituaties telt betrouwbaarheid. Daarom werken wij met gecertificeerde verkeersregelaars, duidelijke communicatie en snelle planning.
-                        </p>
+                    </p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -220,12 +226,12 @@ const Features = () => {
                         return (
                             <Card
                                 key={feature.title}
-                                className="group border border-[hsl(var(--border))] hover:border-traffic-orange/50 transition-all duration-300 hover:shadow-glow motion-safe:animate-fade-in"
+                                className="border border-[hsl(var(--border))] motion-safe:animate-fade-in"
                                 style={{ animationDelay: `${index * 100}ms` }}
                             >
                                 <CardHeader className="items-center">
                                     <div
-                                        className={`w-14 h-14 ${feature.color} rounded-lg flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110 dark:bg-opacity-90 overflow-hidden`}
+                                        className={`w-14 h-14 ${feature.color} rounded-lg flex items-center justify-center mb-4 dark:bg-opacity-90 overflow-hidden`}
                                     >
                                         {feature.imageSrc ? (
                                             <img
