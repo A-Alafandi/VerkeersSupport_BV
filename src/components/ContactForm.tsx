@@ -332,7 +332,7 @@ const ContactForm = () => {
                                         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                                             {formValues.requesterType === "Bedrijf" && (
                                                 <div className="md:col-span-2 animate-in fade-in slide-in-from-top-2">
-                                                    <FormInput label="Bedrijfsnaam" name="company" value={formValues.company} onChange={onFieldChange} placeholder="BV Naam" required />
+                                                    <FormInput label="Bedrijfsnaam" name="company" value={formValues.company} onChange={onFieldChange} placeholder="Bedrijfsnaam" required />
                                                 </div>
                                             )}
                                             <FormInput label="Naam" name="name" value={formValues.name} onChange={onFieldChange} placeholder="Uw naam" minLength={2} required />
