@@ -24,13 +24,13 @@ const featureIconColor = "bg-green-500";
 
 const leadership = [
     {
-        name: "Abdulkader Fattouh",
+        name: "A. Fattouh",
         role: "CEO & Co-founder",
         image: CEO1Image,
         bio: "Actief in de verkeersveiligheid sinds 2023. Oprichter van Uranu Services en medeoprichter van Verkeers Support B.V. Gespecialiseerd in het opleiden van verkeersregelaars en het leveren van kwaliteit, veiligheid en vakmanschap.",
     },
     {
-        name: "Abdullatif Othman",
+        name: "A. Othman",
         role: "Co-founder & Planner",
         image: CEO2Image,
         bio: "Medeoprichter van Verkeers Support B.V. Actief in de verkeersregeling sinds 2023, met focus op veiligheid, overzicht en een professionele uitvoering van ieder project.",
