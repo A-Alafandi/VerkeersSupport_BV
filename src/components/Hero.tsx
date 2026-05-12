@@ -64,7 +64,7 @@ const Hero = () => {
                             className="px-5 text-sm sm:h-12 sm:px-8 sm:text-base"
                             asChild
                         >
-                            <a href="#contact">
+                            <a href="#contact-form">
                                 <FileText className="h-4 w-4 sm:h-5 sm:w-5" />
                                 Offerte aanvragen
                             </a>

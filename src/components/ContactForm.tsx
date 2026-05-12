@@ -268,7 +268,7 @@ const ContactForm = () => {
                             </div>
 
                             {/* Right Column: Form Pane */}
-                            <div className="w-full p-8 lg:w-[60%] lg:p-12">
+                            <div id="contact-form" className="w-full p-8 lg:w-[60%] lg:p-12">
                                 {submitted ? (
                                     <div className="flex h-full flex-col items-center justify-center py-12 text-center animate-in fade-in zoom-in duration-500">
                                         <div className="flex h-20 w-20 items-center justify-center rounded-full bg-green-100 text-green-600 dark:bg-green-900/30">
@@ -302,7 +302,7 @@ const ContactForm = () => {
                                         />
 
                                         <div className="space-y-4">
-                                            <p className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Ik ben een...</p>
+                                            <p tabIndex={-1} id="form-start" className="text-sm font-bold uppercase tracking-wider text-muted-foreground outline-none">Ik ben een...</p>
                                             <div className="grid grid-cols-2 gap-4">
                                                 {REQUESTER_TYPES.map((type) => (
                                                     <label

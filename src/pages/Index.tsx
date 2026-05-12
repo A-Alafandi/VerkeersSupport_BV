@@ -25,9 +25,9 @@ const Index = () => {
             email: "info@verkeersupport.nl",
             logo: {
                 "@type": "ImageObject",
-                url: `${SITE_URL}/favicon-48x48.png`,
-                width: 48,
-                height: 48,
+                url: `${SITE_URL}/android-chrome-192x192.png`,
+                width: 192,
+                height: 192,
             },
             image: {
                 "@type": "ImageObject",
