@@ -186,8 +186,8 @@ const Footer = () => {
                             © {new Date().getFullYear()} Verkeers Support B.V. Alle rechten voorbehouden.
                         </span>
                         <span className="hidden sm:block text-white/15">·</span>
-                        <span className="text-xs text-white/30">
-                            KvK: 42033133 &nbsp;·&nbsp; BTW: NL869398684B01
+                        <span className="text-xs text-white/50">
+                            KvK: 42033133 &nbsp;· &nbsp; BTW: NL869398684B01 &nbsp;· &nbsp; IBAN: NL29 ASNB 8853 8108 58 &nbsp;
                         </span>
                     </div>
 
