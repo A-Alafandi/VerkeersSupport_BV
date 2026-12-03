@@ -1,9 +1,56 @@
-import request from "supertest";
+import { once } from "node:events";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import nodemailer from "nodemailer";
 import { createApp } from "../../server/create-app.js";
 
-function createPdfBuffer() {
-    return Buffer.from("%PDF-1.4\n1 0 obj\n<<>>\nendobj\ntrailer\n<<>>\n%%EOF");
+function createTestMailer(sendMail = vi.fn().mockResolvedValue(undefined)) {
+    return Object.assign(nodemailer.createTransport({ pool: true }), {
+        sendMail,
+        verify: vi.fn(),
+    });
+}
+
+const pdf = new Blob(["%PDF-1.4\n1 0 obj\n<<>>\nendobj\ntrailer\n<<>>\n%%EOF"], {
+    type: "application/pdf",
+});
+
+async function submitApplication(
+    app: ReturnType<typeof createApp>,
+    { dateOfBirth = "2000-01-15", cv = pdf, filename = "candidate.pdf" } = {},
+) {
+    const body = new FormData();
+    for (const [name, value] of Object.entries({
+        name: "Abdul Example",
+        email: "abdul@example.com",
+        phone: "+31 6 12345678",
+        dateOfBirth,
+        location: "Amsterdam",
+        experience: "Meer dan drie jaar ervaring in verkeersregeling op projecten en evenementen.",
+        motivation: "",
+        website: "",
+        turnstileToken: "token-123",
+    })) {
+        body.set(name, value);
+    }
+    body.set("cv", cv, filename);
+
+    const server = app.listen(0, "127.0.0.1");
+    try {
+        await once(server, "listening");
+        const address = server.address();
+        if (!address || typeof address === "string") {
+            throw new Error("The test server has no TCP address.");
+        }
+        const response = await fetch(`http://127.0.0.1:${address.port}/api/job-application`, {
+            method: "POST",
+            body,
+        });
+        return { status: response.status, body: await response.json() };
+    } finally {
+        await new Promise<void>((resolve, reject) => {
+            server.close((error?: Error) => error ? reject(error) : resolve());
+        });
+    }
 }
 
 describe("/api/job-application", () => {
@@ -15,10 +62,6 @@ describe("/api/job-application", () => {
             JOB_APPLICATION_TO_EMAIL: "jobs@verkeersupport.nl",
             JOB_APPLICATION_FROM_EMAIL: "noreply@verkeersupport.nl",
             JOB_APPLICATION_FROM_NAME: "Verkeers Support B.V.",
-            SMTP_HOST: "smtp.example.com",
-            SMTP_PORT: "465",
-            SMTP_USER: "smtp-user",
-            SMTP_PASS: "smtp-pass",
             TURNSTILE_SECRET_KEY: "turnstile-secret",
         };
     });
@@ -38,24 +81,9 @@ describe("/api/job-application", () => {
         const app = createApp({
             serveStatic: false,
             fetchImpl,
-            mailerFactory: async () => ({ sendMail }),
+            mailerFactory: () => createTestMailer(sendMail),
         });
-
-        const response = await request(app)
-            .post("/api/job-application")
-            .field("name", "Abdul Example")
-            .field("email", "abdul@example.com")
-            .field("phone", "+31 6 12345678")
-            .field("dateOfBirth", "2000-01-15")
-            .field("location", "Amsterdam")
-            .field("experience", "Meer dan drie jaar ervaring in verkeersregeling op projecten en evenementen.")
-            .field("motivation", "Ik werk graag gestructureerd en blijf rustig in drukke verkeerssituaties.")
-            .field("website", "")
-            .field("turnstileToken", "token-123")
-            .attach("cv", createPdfBuffer(), {
-                filename: "candidate.pdf",
-                contentType: "application/pdf",
-            });
+        const response = await submitApplication(app);
 
         expect(response.status).toBe(200);
         expect(response.body).toEqual({
@@ -75,28 +103,12 @@ describe("/api/job-application", () => {
             ok: true,
             json: async () => ({ success: false }),
         });
-
         const app = createApp({
             serveStatic: false,
             fetchImpl,
-            mailerFactory: async () => ({ sendMail: vi.fn() }),
+            mailerFactory: createTestMailer,
         });
-
-        const response = await request(app)
-            .post("/api/job-application")
-            .field("name", "Abdul Example")
-            .field("email", "abdul@example.com")
-            .field("phone", "+31 6 12345678")
-            .field("dateOfBirth", "2000-01-15")
-            .field("location", "Amsterdam")
-            .field("experience", "Meer dan drie jaar ervaring in verkeersregeling op projecten en evenementen.")
-            .field("motivation", "")
-            .field("website", "")
-            .field("turnstileToken", "token-123")
-            .attach("cv", createPdfBuffer(), {
-                filename: "candidate.pdf",
-                contentType: "application/pdf",
-            });
+        const response = await submitApplication(app);
 
         expect(response.status).toBe(400);
         expect(response.body.message).toBe("Captcha-verificatie mislukt. Probeer het opnieuw.");
@@ -106,24 +118,12 @@ describe("/api/job-application", () => {
         const app = createApp({
             serveStatic: false,
             fetchImpl: vi.fn(),
-            mailerFactory: async () => ({ sendMail: vi.fn() }),
+            mailerFactory: createTestMailer,
         });
-
-        const response = await request(app)
-            .post("/api/job-application")
-            .field("name", "Abdul Example")
-            .field("email", "abdul@example.com")
-            .field("phone", "+31 6 12345678")
-            .field("dateOfBirth", "2000-01-15")
-            .field("location", "Amsterdam")
-            .field("experience", "Meer dan drie jaar ervaring in verkeersregeling op projecten en evenementen.")
-            .field("motivation", "")
-            .field("website", "")
-            .field("turnstileToken", "token-123")
-            .attach("cv", Buffer.from("plain text"), {
-                filename: "candidate.txt",
-                contentType: "text/plain",
-            });
+        const response = await submitApplication(app, {
+            cv: new Blob(["plain text"], { type: "text/plain" }),
+            filename: "candidate.txt",
+        });
 
         expect(response.status).toBe(400);
         expect(response.body.message).toBe("Upload uitsluitend een geldig PDF-bestand.");
@@ -133,24 +133,13 @@ describe("/api/job-application", () => {
         const app = createApp({
             serveStatic: false,
             fetchImpl: vi.fn(),
-            mailerFactory: async () => ({ sendMail: vi.fn() }),
+            mailerFactory: createTestMailer,
         });
-
-        const response = await request(app)
-            .post("/api/job-application")
-            .field("name", "Abdul Example")
-            .field("email", "abdul@example.com")
-            .field("phone", "+31 6 12345678")
-            .field("dateOfBirth", "2012-01-01")
-            .field("location", "Amsterdam")
-            .field("experience", "Meer dan drie jaar ervaring in verkeersregeling op projecten en evenementen.")
-            .field("motivation", "")
-            .field("website", "")
-            .field("turnstileToken", "token-123")
-            .attach("cv", createPdfBuffer(), {
-                filename: "candidate.pdf",
-                contentType: "application/pdf",
-            });
+        const recentBirthDate = new Date();
+        recentBirthDate.setFullYear(recentBirthDate.getFullYear() - 13);
+        const response = await submitApplication(app, {
+            dateOfBirth: recentBirthDate.toISOString().slice(0, 10),
+        });
 
         expect(response.status).toBe(400);
         expect(response.body.message).toBe("Helaas kunt u niet solliciteren, omdat deze functie alleen beschikbaar is voor kandidaten van 17 jaar en ouder.");
